@@ -461,3 +461,79 @@ if (lang === "ar") {
     list.previousElementSibling.remove();
     list.remove();
 }
+
+/* ===== Ticket prices and cost calculator ===== */
+// Foreign visitor prices in EGP: [adult, student, note EN, note AR]. Collected 13 Dec 2026.
+const PRICES_DATE = "13 Dec 2026";
+const ticketPrices = {
+    "Great Pyramid of Giza Egypt": [700, 350, "Giza Plateau entry. Entering the Great Pyramid costs extra.", "دخول هضبة الجيزة. دخول الهرم الأكبر من الداخل بتذكرة إضافية."],
+    "Step Pyramid of Djoser Saqqara Egypt": [600, 300, "General Saqqara ticket. Some tombs cost extra.", "تذكرة سقارة العامة. بعض المقابر بتذكرة إضافية."],
+    "Karnak Temple Luxor Egypt": [600, 300, "", ""],
+    "Valley of the Kings Luxor Egypt": [750, 375, "Includes 3 tombs. Some tombs cost extra.", "تشمل 3 مقابر. بعض المقابر بتذكرة إضافية."],
+    "Abu Simbel temples Egypt": [822, 445.5, "Sources differ (750 to 822). Higher price during the Sun Festival.", "المصادر مختلفة (750 إلى 822). السعر أعلى في مهرجان تعامد الشمس."],
+    "Philae Temple Aswan Egypt": [550, 275, "The boat to the island is paid separately.", "المركب للجزيرة بيتدفع منفصل."],
+    "Temple of Horus Edfu Egypt": [550, 275, "", ""],
+    "Citadel of Qaitbay Alexandria Egypt": [200, 100, "", ""]
+};
+
+const AR = lang === "ar";
+const TX = AR ? {
+    title: "تكلفة التذاكر", sub: "اختر الأماكن وعدد الزوار لتعرف تكلفة التذاكر.",
+    adults: "عدد البالغين", students: "عدد الطلاب", total: "إجمالي التذاكر", egp: "جنيه",
+    adult: "بالغ", student: "طالب", tickets: "التذاكر", none: "السعر غير متوفر، راجع الموقع الرسمي.",
+    pick: "اختر مكانًا واحدًا على الأقل.", nav: "التذاكر",
+    note: `الأسعار تقريبية للزوار الأجانب بالجنيه المصري، جُمعت من مصادر عامة بتاريخ ${PRICES_DATE}، وقد تتغير في أي وقت. هذا الموقع لا يبيع تذاكر ولا يتحمل مسؤولية أي فرق في الأسعار. تأكد دائمًا من المصدر الرسمي:`
+} : {
+    title: "Ticket Cost Calculator", sub: "Choose places and visitors to estimate your ticket cost.",
+    adults: "Adults", students: "Students", total: "Total tickets", egp: "EGP",
+    adult: "Adult", student: "Student", tickets: "Tickets", none: "Price not listed. Check the official site.",
+    pick: "Choose at least one place.", nav: "Tickets",
+    note: `Prices are estimates for foreign visitors in Egyptian pounds, collected from public sources on ${PRICES_DATE}. They can change at any time. This site does not sell tickets and is not responsible for price differences. Always confirm with the official source:`
+};
+const officialLink = `<a href="https://egymonuments.gov.eg" target="_blank" rel="noopener">egymonuments.gov.eg</a>`;
+const money = n => n.toLocaleString(AR ? "ar-EG" : "en-US") + " " + TX.egp;
+
+document.getElementById("about").insertAdjacentHTML("beforebegin", `
+<section class="section-box" id="tickets">
+    <div class="section-heading"><h2>${TX.title}</h2><p>${TX.sub}</p></div>
+    <div class="planner-form">
+        <div id="ticketPlaces" class="ticket-places">${places.map((p, i) => {
+            const t = ticketPrices[p.imageQuery];
+            return t ? `<label class="ticket-row"><input type="checkbox" data-i="${i}">
+                <span>${p.name}</span><b>${money(t[0])}</b></label>` : "";
+        }).join("")}</div>
+        <div class="form-group"><label for="adultsNum">${TX.adults}</label>
+            <input type="number" id="adultsNum" min="0" max="99" value="1"></div>
+        <div class="form-group"><label for="studentsNum">${TX.students}</label>
+            <input type="number" id="studentsNum" min="0" max="99" value="0"></div>
+    </div>
+    <div id="ticketTotal" class="trip-result" aria-live="polite"></div>
+    <p class="price-note">${TX.note} ${officialLink}</p>
+</section>`);
+document.querySelector(".nav-links").insertAdjacentHTML("beforeend", `<a href="#tickets">${TX.nav}</a>`);
+
+function updateTicketTotal() {
+    const adults = Math.max(0, Math.floor(Number($("adultsNum").value)) || 0);
+    const students = Math.max(0, Math.floor(Number($("studentsNum").value)) || 0);
+    const chosen = [...document.querySelectorAll("#ticketPlaces input:checked")].map(x => places[x.dataset.i]);
+    $("ticketTotal").innerHTML = chosen.length
+        ? `<div class="trip-day"><h3>${TX.total}: ${money(chosen.reduce((sum, p) => {
+              const t = ticketPrices[p.imageQuery];
+              return sum + t[0] * adults + t[1] * students;
+          }, 0))}</h3></div>`
+        : `<p>${TX.pick}</p>`;
+}
+document.getElementById("tickets").addEventListener("input", updateTicketTotal);
+updateTicketTotal();
+
+// Show ticket prices inside the details window
+const baseOpen = openDetailsByIndex;
+openDetailsByIndex = index => {
+    baseOpen(index);
+    const p = places[index], t = ticketPrices[p.imageQuery];
+    $("detailsContent").insertAdjacentHTML("beforeend", `<h3>${TX.tickets}</h3>` + (t
+        ? `<p>${TX.adult}: <b>${money(t[0])}</b> &nbsp; ${TX.student}: <b>${money(t[1])}</b></p>
+           ${t[AR ? 3 : 2] ? `<p>${t[AR ? 3 : 2]}</p>` : ""}
+           <p class="price-note">${TX.note} ${officialLink}</p>`
+        : `<p>${TX.none}</p>`));
+};
