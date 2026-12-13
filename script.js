@@ -32,7 +32,7 @@ const places = [
         ["Dedicated to the goddess Isis.", "Located on Agilkia Island.", "Relocated to protect it from flooding."]),
     place("Edfu Temple", "Edfu", "Aswan", "history culture", "low medium", [24.9779, 32.8734], "Temple of Horus Edfu Egypt",
         "Explore one of the best-preserved ancient temples in Egypt.",
-        "The Temple of Edfu was dedicated to Horus and tells us much about ancient Egyptian religious traditions.",
+        "The Temple of Edfu is dedicated to Horus. Construction started in 237 BC under Ptolemy III and was finished in 57 BC under Ptolemy XII.",
         ["Dedicated to the god Horus.", "Known for its impressive entrance pylons.", "One of the best-preserved temples in Egypt."]),
     place("Nubian Village", "Aswan", "Aswan", "culture", "low medium", [24.063, 32.878], "Nubian Village Aswan colorful houses Egypt",
         "Experience colorful houses, traditional Nubian culture and beautiful Nile views.",
@@ -65,7 +65,75 @@ const places = [
     place("Hot Air Balloons in Luxor", "Luxor", "Luxor", "adventure culture", "medium high", [25.72, 32.6], "Hot air balloon Luxor Egypt",
         "Float over temples, farmland and the Nile at sunrise.",
         "Balloon flights over Luxor's west bank start early in the morning and give a unique view of the ancient monuments.",
-        ["Flights usually take place at sunrise.", "Great views of the Nile and the west bank.", "Weather can cancel flights, so keep your plans flexible."])
+        ["Flights usually take place at sunrise.", "Great views of the Nile and the west bank.", "Weather can cancel flights, so keep your plans flexible."]),
+    place("Luxor Temple", "Luxor", "Luxor", "history culture", "low medium high", [25.6995, 32.6391], "Luxor Temple Egypt",
+        "Visit a grand temple on the Nile that is beautifully lit at night.",
+        "Luxor Temple was begun around 1400 BC. Its core was built by Amenhotep III, and Ramses II added the Great Court. It was used for the yearly Opet Festival and linked to Karnak by a processional way lined with sphinxes.",
+        ["Built mainly by Amenhotep III and Ramses II.", "Linked to Karnak by the Avenue of Sphinxes.", "Lit up beautifully at night."]),
+    place("Temple of Hatshepsut", "Luxor", "Luxor", "history culture", "low medium high", [25.738, 32.6065], "Temple of Hatshepsut Deir el-Bahari",
+        "See a terraced temple built into the cliffs for a female pharaoh.",
+        "Built for Queen Hatshepsut, who ruled about 1479 to 1458 BC (sources differ slightly), at Deir el-Bahari. It was designed by Senenmut, and its ancient name, Djeser-djeseru, means 'the Holy of Holies'. Its colonnaded terraces rise against the cliffs behind it.",
+        ["Built for Queen Hatshepsut.", "Designed in terraces with long colonnades.", "Reliefs show an expedition to the land of Punt."]),
+    place("Colossi of Memnon", "Luxor", "Luxor", "history", "low medium", [25.7208, 32.6103], "Colossi of Memnon Luxor",
+        "Stand beside two giant statues that once guarded a vast temple.",
+        "These two statues show Amenhotep III and were made around 1350 BC. They guarded the entrance to his huge mortuary temple. The Greeks named them Memnon, after a hero of the Trojan War.",
+        ["Statues of Amenhotep III.", "Each is roughly 18 to 20 meters tall (sources differ).", "Named by Greeks after the hero Memnon."]),
+    place("Dendera Temple", "Dendera", "Qena", "history culture", "low medium", [26.1417, 32.67], "Dendera Temple Egypt",
+        "Look up at a famous temple ceiling painted with the sky and the zodiac.",
+        "The temple is dedicated to the goddess Hathor. The present building was begun in 54 BC under Ptolemy XII and completed under the Roman emperor Tiberius, on an older sacred site.",
+        ["Dedicated to the goddess Hathor.", "Famous for its painted astronomical ceilings.", "Very well preserved."]),
+    place("Kom Ombo Temple", "Kom Ombo", "Aswan", "history culture", "low medium", [24.4519, 32.9285], "Kom Ombo Temple Egypt",
+        "Explore a rare double temple on the bank of the Nile.",
+        "Built mostly in the Ptolemaic period, starting under Ptolemy VI Philometor in the early 2nd century BC, for two gods: Sobek, the crocodile god, and Horus the Elder. The temple is symmetrical, with two entrances and two sanctuaries.",
+        ["A double temple for Sobek and Horus.", "Sobek was the crocodile god and Haroeris the falcon-headed sky god.", "Sits right on the Nile."]),
+    place("Grand Egyptian Museum", "Giza", "Giza", "history culture", "medium high", [29.9947, 31.119], "Grand Egyptian Museum Giza",
+        "Visit the world's largest museum for a single civilization, near the pyramids.",
+        "The museum was built a short distance from the Giza Pyramids and held its official opening ceremony on 1 November 2025, after a partial opening in October 2024. It displays the full Tutankhamun collection.",
+        ["Houses Tutankhamun's treasures.", "Next to the Giza Pyramids.", "Opened officially on 1 November 2025."]),
+    place("Dahshur Pyramids", "Dahshur", "Giza", "history", "low medium", [29.7905, 31.209], "Dahshur Pyramids Egypt",
+        "See the Bent Pyramid and the Red Pyramid in a quiet desert site.",
+        "Built by King Sneferu, around 2600 BC. The Bent Pyramid changed its angle while being built, and the Red Pyramid is considered the first true smooth-sided pyramid.",
+        ["Built by King Sneferu.", "The Bent Pyramid has two different slopes.", "Much quieter than Giza."]),
+    place("Citadel of Salah El-Din", "Cairo", "Cairo", "history culture", "low medium", [30.0287, 31.2611], "Cairo Citadel Egypt",
+        "Climb a medieval fortress with the Muhammad Ali Mosque and views of Cairo.",
+        "Salah El-Din (Saladin) began it in 1176 to defend Cairo against the Crusaders. Muhammad Ali Pasha built the Alabaster Mosque on it between 1830 and 1848.",
+        ["Started by Saladin in 1176.", "Home to the Muhammad Ali Mosque.", "Great views over Cairo."]),
+    place("Hurghada", "Hurghada", "Red Sea", "beach nature", "medium high", [27.2579, 33.8116], "Hurghada Red Sea Egypt",
+        "Enjoy Red Sea beaches, snorkeling and boat trips to Giftun Island.",
+        "Hurghada grew from a small fishing village into one of Egypt's biggest Red Sea resort cities, known for coral reefs and diving.",
+        ["Popular for diving and snorkeling.", "Boat trips to Giftun Island.", "Many resorts along the coast."]),
+    place("Sharm El-Sheikh", "Sharm El-Sheikh", "South Sinai", "beach nature", "medium high", [27.9158, 34.33], "Sharm El Sheikh Egypt",
+        "Dive among coral reefs and relax in a famous Red Sea resort city.",
+        "Sharm El-Sheikh sits at the southern tip of the Sinai Peninsula, between desert mountains and the Red Sea, and is known for its coral reefs.",
+        ["Famous coral reefs.", "Naama Bay is a popular area.", "A base for trips to Ras Mohammed."]),
+    place("Dahab", "Dahab", "South Sinai", "beach adventure", "low medium", [28.496, 34.5133], "Dahab Sinai Egypt",
+        "Relax in a laid-back seaside town loved by divers and windsurfers.",
+        "Dahab is a calm coastal town on the Gulf of Aqaba, known for diving, snorkeling and windsurfing. The Blue Hole is a famous dive site, but it is dangerous and only for experienced divers.",
+        ["Popular for diving and windsurfing.", "Relaxed town atmosphere.", "The Blue Hole is for experienced divers only."]),
+    place("Marsa Alam", "Marsa Alam", "Red Sea", "beach nature", "medium high", [25.0676, 34.8789], "Marsa Alam Red Sea Egypt",
+        "Snorkel in quiet reefs and see sea life in the southern Red Sea.",
+        "Marsa Alam is a quieter coastal area in the south, known for healthy reefs and places like Abu Dabbab, where dugongs and sea turtles are often seen.",
+        ["Quieter than northern resorts.", "Known for reefs and sea turtles.", "Abu Dabbab is famous for dugongs."]),
+    place("Ras Mohammed National Park", "Sharm El-Sheikh", "South Sinai", "nature beach", "medium high", [27.7333, 34.25], "Ras Mohammed National Park",
+        "Dive in one of the richest marine parks in the Red Sea.",
+        "Ras Mohammed was declared a national park in 1983, the first in Egypt, to protect its coral reefs and marine life at the tip of Sinai.",
+        ["Egypt's first national park, from 1983.", "Rich coral reefs.", "Short trip from Sharm El-Sheikh."]),
+    place("Marsa Matrouh Beaches", "Marsa Matrouh", "Matrouh", "beach", "low medium", [31.3543, 27.2373], "Marsa Matrouh beach Egypt",
+        "Swim in calm turquoise water on the Mediterranean coast.",
+        "Marsa Matrouh is a Mediterranean city known for calm, clear bays such as Cleopatra Beach and Agiba Beach. It is a popular summer destination.",
+        ["Calm turquoise bays.", "Cleopatra and Agiba beaches.", "Busiest in summer."]),
+    place("Saint Catherine's Monastery", "Saint Catherine", "South Sinai", "history nature", "low medium", [28.5558, 33.976], "Saint Catherine's Monastery Sinai",
+        "Visit one of the world's oldest working monasteries at the foot of Mount Sinai.",
+        "The monastery was built between 548 and 565 AD under Emperor Justinian I, around the place traditionally linked with Moses and the burning bush. It became a UNESCO World Heritage Site in 2002.",
+        ["Built between 548 and 565 AD.", "A UNESCO World Heritage Site since 2002.", "One of the oldest continuously inhabited Christian monasteries."]),
+    place("Temple of Seti I at Abydos", "Abydos", "Sohag", "history culture", "low medium", [26.185, 31.919], "Temple of Seti I Abydos",
+        "Read the names of 76 ancient kings carved on a temple wall.",
+        "Seti I, who ruled about 1290 to 1279 BC, started this temple, and his son Ramses II completed it. A hallway holds the Abydos King List, which names 76 kings of ancient Egypt.",
+        ["Started by Seti I and completed by Ramses II.", "Home to the Abydos King List with 76 kings.", "Built on ground linked to the god Osiris."]),
+    place("Medinet Habu", "Luxor", "Luxor", "history culture", "low medium", [25.7197, 32.6003], "Medinet Habu Luxor",
+        "Walk through the great temple of Ramses III on Luxor's west bank.",
+        "Medinet Habu is the mortuary temple of Ramses III, built in the mid-12th century BC. Its entrance gateway and walls are covered with hieroglyphs and reliefs.",
+        ["Mortuary temple of Ramses III.", "Built in the mid-12th century BC.", "Walls covered with reliefs and hieroglyphs."])
 ];
 
 /* 2. HELPERS */
@@ -88,49 +156,40 @@ function imageHTML(item, url, className = "") {
 }
 
 /* 3. IMAGES */
-async function searchCommons(query) {
+async function commonsRequest(extra, attempt = 1) {
     const params = new URLSearchParams({
-        action: "query", generator: "search", gsrsearch: query,
-        gsrnamespace: "6", gsrlimit: "30", prop: "imageinfo",
-        iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*"
+        action: "query", gsrnamespace: "6", prop: "imageinfo",
+        iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*", ...extra
     });
-    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
-    if (!response.ok) throw new Error("Image request failed");
-    const data = await response.json();
-    return Object.values(data.query?.pages || {})
-        .sort((x, y) => x.index - y.index)
-        .map(page => page.imageinfo?.[0])
-        .filter(info => info?.mime === "image/jpeg")
-        .map(info => info.thumburl || info.url);
-}
-
-async function searchCommons(query) {
-    const params = new URLSearchParams({
-        action: "query", generator: "search", gsrsearch: query,
-        gsrnamespace: "6", gsrlimit: "24", prop: "imageinfo",
-        iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*"
-    });
-    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
-    if (!response.ok) throw new Error("Image request failed");
-    const data = await response.json();
-    return Object.values(data.query?.pages || {})
-        .sort((x, y) => x.index - y.index)
-        .map(page => page.imageinfo?.[0])
-        .filter(info => info?.mime === "image/jpeg")
-        .map(info => info.thumburl || info.url);
+    try {
+        const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+        if (!response.ok) throw new Error("Status " + response.status);
+        const data = await response.json();
+        return Object.values(data.query?.pages || {})
+            .map(page => page.imageinfo?.[0])
+            .filter(info => info?.mime === "image/jpeg")
+            .map(info => info.thumburl || info.url);
+    } catch (error) {
+        if (attempt < 2) {
+            await new Promise(done => setTimeout(done, 1500));
+            return commonsRequest(extra, attempt + 1);
+        }
+        console.error("Image loading error:", error);
+        return [];
+    }
 }
 
 async function loadImagesForPlace(item) {
     const words = item.imageQuery.split(" ");
-    const queries = [item.imageQuery, words.slice(0, 3).join(" "), words.slice(0, 2).join(" ")];
+    const requests = [
+        { generator: "search", gsrsearch: item.imageQuery, gsrlimit: "24" },
+        { generator: "search", gsrsearch: words.slice(0, 3).join(" "), gsrlimit: "24" },
+        { generator: "categorymembers", gcmtitle: "Category:" + words.slice(0, 2).join(" "), gcmtype: "file", gcmlimit: "30" }
+    ];
     const images = [];
-    for (const query of queries) {
-        try {
-            for (const url of await searchCommons(query)) {
-                if (!images.includes(url)) images.push(url);
-            }
-        } catch (error) {
-            console.error("Image loading error:", query, error);
+    for (const request of requests) {
+        for (const url of await commonsRequest(request)) {
+            if (!images.includes(url)) images.push(url);
         }
         if (images.length >= 6) break;
     }
@@ -304,10 +363,12 @@ function startApp() {
         if (event.key === "Escape") closeDetails();
     });
 
-    places.forEach(async p => {
-        await loadImagesForPlace(p);
-        displayPlaces();
-    });
+    (async () => {
+        for (const p of places) {
+            await loadImagesForPlace(p);
+            displayPlaces();
+        }
+    })();
 }
 
 if (document.readyState === "loading") {
@@ -420,7 +481,7 @@ document.getElementById("langBtn").addEventListener("click", () => {
 });
 
 if (lang === "ar") {
-    const gov = { Giza:"الجيزة", Luxor:"الأقصر", Aswan:"أسوان", Alexandria:"الإسكندرية", Matrouh:"مطروح", Fayoum:"الفيوم", "New Valley":"الوادي الجديد" };
+    const gov = { Giza:"الجيزة", Luxor:"الأقصر", Aswan:"أسوان", Alexandria:"الإسكندرية", Matrouh:"مطروح", Fayoum:"الفيوم", "New Valley":"الوادي الجديد", Ismailia:"الإسماعيلية", Qena:"قنا", Sohag:"سوهاج", Cairo:"القاهرة", "Red Sea":"البحر الأحمر", "South Sinai":"جنوب سيناء" };
     const ar = [
         ["أهرامات الجيزة","اكتشف الأهرامات العظيمة، من أروع إنجازات الحضارة المصرية القديمة.","تقف أهرامات الجيزة منذ آلاف السنين رمزًا لمصر القديمة وتلهم الزوار من كل العالم.",["تضم هرم خوفو الأكبر.","منها إحدى عجائب الدنيا السبع القديمة.","مثال مذهل للهندسة القديمة."]],
         ["منطقة سقارة","استكشف جبانة سقارة وهرم زوسر المدرج الشهير.","سقارة من أهم المواقع الأثرية، وهرمها المدرج علامة فارقة في بناء الأهرامات.",["تضم هرم زوسر المدرج.","من أقدم المجموعات الهرمية.","بها مقابر قديمة كثيرة."]],
@@ -428,7 +489,7 @@ if (lang === "ar") {
         ["وادي الملوك","اكتشف مقابر ملوك مصر القديمة.","وسط تلال طيبة الغربية مقابر مزخرفة تكشف معتقدات المصريين القدماء.",["به مقبرة توت عنخ آمون.","كان جبانة ملكية.","مشهور بمقابره المزخرفة."]],
         ["أبو سمبل","شاهد المعابد المنحوتة في الصخر من عهد رمسيس الثاني.","يشتهر بتماثيله الضخمة وبمشروع نقله لحمايته من ارتفاع المياه.",["بني في عهد رمسيس الثاني.","يضم معبدين.","ضمن موقع تراث عالمي لليونسكو."]],
         ["معبد فيلة","زر معبدًا جميلًا تحيط به مياه النيل.","معبد مكرس أساسًا للإلهة إيزيس، وموقعه على جزيرة يمنحه سحرًا خاصًا.",["مكرس للإلهة إيزيس.","يقع على جزيرة أجيليكا.","نقل لحمايته من الغرق."]],
-        ["معبد إدفو","استكشف واحدًا من أفضل المعابد المحفوظة في مصر.","كرس للإله حورس ويحكي الكثير عن العقائد المصرية القديمة.",["مكرس للإله حورس.","مشهور ببوابته الضخمة.","من أفضل المعابد حفظًا."]],
+        ["معبد إدفو","استكشف واحدًا من أفضل المعابد المحفوظة في مصر.","مكرس للإله حورس. بدأ بناؤه عام 237 ق.م في عهد بطليموس الثالث وانتهى عام 57 ق.م في عهد بطليموس الثاني عشر.",["مكرس للإله حورس.","مشهور ببوابته الضخمة.","من أفضل المعابد حفظًا."]],
         ["القرية النوبية","عش البيوت الملونة والثقافة النوبية وإطلالات النيل.","تتميز القرى النوبية بعمارتها وكرم أهلها وتراثها الغني.",["بيوت ملونة تقليدية.","تراث نوبي غني.","مناظر جميلة للنيل."]],
         ["قلعة قايتباي","اكتشف حصنًا تاريخيًا يطل على البحر المتوسط.","بنيت في القرن الخامس عشر بموقع مرتبط بفنار الإسكندرية القديم.",["بنيت في القرن الخامس عشر.","تطل على البحر المتوسط.","قرب موقع الفنار القديم."]],
         ["مكتبة الإسكندرية","استكشف صرحًا ثقافيًا مستوحى من المكتبة القديمة.","تحتفي بالمعرفة والعلم والثقافة من خلال مكتبتها ومتاحفها ومعارضها.",["افتتحت عام 2002.","مستوحاة من المكتبة القديمة.","تستضيف أنشطة ثقافية وعلمية."]],
@@ -436,14 +497,31 @@ if (lang === "ar") {
         ["واحة سيوة","اكتشف واحة هادئة بجمالها الطبيعي وثقافتها المميزة.","تشتهر ببساتين النخيل وبحيرات الملح وعمارتها وتراثها.",["مشهورة ببحيرات الملح.","بها نخيل وعيون طبيعية.","لها ثقافة محلية مميزة."]],
         ["وادي الحيتان","تجول في وادٍ صحراوي مليء بحفريات الحيتان القديمة.","يحتفظ بحفريات توضح كيف تطورت الحيتان من حيوانات برية إلى بحرية، وسط الصحراء.",["موقع تراث عالمي لليونسكو.","مشهور بحفريات الحيتان القديمة.","جزء من محمية طبيعية بالفيوم."]],
         ["الصحراء البيضاء","شاهد تكوينات صخور طباشيرية صنعتها الرياح، وبت تحت النجوم.","تشبه الصحراء البيضاء قرب واحة الفرافرة كوكبًا آخر، وتتوهج صخورها عند الشروق والغروب.",["مشهورة بتكويناتها الطباشيرية.","محبوبة للتخييم الليلي.","منطقة محمية طبيعية."]],
-        ["رحلات المناطيد في الأقصر","حلق فوق المعابد والمزارع والنيل وقت الشروق.","تبدأ رحلات المناطيد فوق البر الغربي في الأقصر مبكرًا وتمنحك منظرًا فريدًا للآثار.",["الرحلات غالبًا وقت الشروق.","مناظر رائعة للنيل والبر الغربي.","الطقس قد يلغي الرحلة، فخلّ خطتك مرنة."]]
+        ["رحلات المناطيد في الأقصر","حلق فوق المعابد والمزارع والنيل وقت الشروق.","تبدأ رحلات المناطيد فوق البر الغربي في الأقصر مبكرًا وتمنحك منظرًا فريدًا للآثار.",["الرحلات غالبًا وقت الشروق.","مناظر رائعة للنيل والبر الغربي.","الطقس قد يلغي الرحلة، فخلّ خطتك مرنة."]],
+        ["معبد الأقصر","زر معبدًا ضخمًا على النيل يضيء بجمال ليلًا.","بدأ بناؤه نحو 1400 ق.م. وبنى أمنحتب الثالث نواته وأضاف رمسيس الثاني الفناء الكبير. وكان يُستخدم في عيد الأوبت السنوي ويربطه بالكرنك طريق مصفوف بالكباش.",["بناه أمنحتب الثالث ورمسيس الثاني.","يتصل بالكرنك بطريق الكباش.","يضاء بشكل جميل ليلًا."]],
+        ["معبد حتشبسوت","شاهد معبدًا مدرجًا منحوتًا في الجبل لفرعونة امرأة.","بُني للملكة حتشبسوت التي حكمت نحو 1479 إلى 1458 ق.م (والمصادر تختلف قليلًا) في الدير البحري. صممه سننموت، واسمه القديم جسر جسرو ومعناه قدس الأقداس. وتتدرج أعمدته في مدرجات أمام الجبل.",["بُني للملكة حتشبسوت.","مصمم في مدرجات وأعمدة طويلة.","نقوش تصور رحلة إلى بلاد بونت."]],
+        ["تمثالا ممنون","قف بجوار تمثالين عملاقين كانا يحرسان معبدًا ضخمًا.","التمثالان لأمنحتب الثالث ونُحتا نحو 1350 ق.م، وكانا يحرسان مدخل معبده الجنائزي الضخم. وسماهما الإغريق ممنون نسبة إلى بطل من حرب طروادة.",["تمثالان لأمنحتب الثالث.","ارتفاع كل منهما نحو 18 إلى 20 مترًا (والمصادر تختلف).","سماهما الإغريق نسبة إلى البطل ممنون."]],
+        ["معبد دندرة","انظر إلى سقف معبد شهير مرسوم عليه السماء والأبراج.","المعبد مكرس للإلهة حتحور. بدأ بناء المبنى الحالي عام 54 ق.م في عهد بطليموس الثاني عشر، وأتمه الإمبراطور الروماني تيبريوس، على موقع مقدس أقدم.",["مكرس للإلهة حتحور.","مشهور بسقوفه الفلكية المرسومة.","محفوظ بشكل ممتاز."]],
+        ["معبد كوم أمبو","استكشف معبدًا مزدوجًا نادرًا على ضفة النيل.","بُني معظمه في العصر البطلمي نحو القرن الثاني ق.م لإلهين هما سوبك إله التمساح وحورس الأكبر. والمعبد متماثل بمدخلين وقدسين.",["معبد مزدوج لسوبك وحورس.","سوبك إله برأس تمساح، وحورس الأكبر إله السماء برأس صقر.","يقع مباشرة على النيل."]],
+        ["المتحف المصري الكبير","زر أكبر متحف في العالم لحضارة واحدة بجوار الأهرامات.","بُني المتحف على مسافة قصيرة من أهرامات الجيزة وأُقيم حفل افتتاحه الرسمي في 1 نوفمبر 2025، بعد افتتاح جزئي في أكتوبر 2024. ويعرض مجموعة توت عنخ آمون كاملة.",["يضم كنوز توت عنخ آمون.","بجوار أهرامات الجيزة.","افتُتح رسميًا في 1 نوفمبر 2025."]],
+        ["أهرامات دهشور","شاهد الهرم المنحني والهرم الأحمر في موقع صحراوي هادئ.","بناها الملك سنفرو نحو 2600 ق.م. غيّر الهرم المنحني زاويته أثناء البناء، ويُعد الهرم الأحمر أول هرم حقيقي بجوانب ملساء.",["بناها الملك سنفرو.","الهرم المنحني له ميلان مختلفان.","أهدأ بكثير من الجيزة."]],
+        ["قلعة صلاح الدين","اصعد إلى قلعة من العصور الوسطى بها مسجد محمد علي وإطلالة على القاهرة.","بدأ بناءها صلاح الدين عام 1176 للدفاع عن القاهرة ضد الصليبيين. وبنى محمد علي باشا فيها المسجد بين 1830 و1848.",["بدأها صلاح الدين عام 1176.","تضم مسجد محمد علي.","إطلالة رائعة على القاهرة."]],
+        ["الغردقة","استمتع بشواطئ البحر الأحمر والغطس ورحلات جزيرة الجفتون.","نمت الغردقة من قرية صيد صغيرة إلى واحدة من أكبر مدن المنتجعات على البحر الأحمر، وتشتهر بالشعاب المرجانية والغوص.",["مشهورة بالغطس والسنوركل.","رحلات بحرية إلى جزيرة الجفتون.","منتجعات كثيرة على الساحل."]],
+        ["شرم الشيخ","اغطس بين الشعاب المرجانية واسترح في مدينة سياحية شهيرة.","تقع شرم الشيخ جنوب شبه جزيرة سيناء بين جبال الصحراء والبحر الأحمر، وتشتهر بشعابها المرجانية.",["شعاب مرجانية مشهورة.","خليج نعمة منطقة شهيرة.","نقطة انطلاق لرحلات رأس محمد."]],
+        ["دهب","استرح في بلدة ساحلية هادئة يحبها الغواصون وراكبو الأمواج.","دهب بلدة هادئة على خليج العقبة تشتهر بالغوص والسنوركل وركوب الأمواج بالرياح. والبلو هول موقع غوص شهير لكنه خطير ومخصص للغواصين المحترفين فقط.",["مشهورة بالغوص وركوب الأمواج.","أجواء هادئة.","البلو هول للغواصين المحترفين فقط."]],
+        ["مرسى علم","استمتع بالسنوركل في شعاب هادئة وشاهد الحياة البحرية في جنوب البحر الأحمر.","مرسى علم منطقة ساحلية أهدأ في الجنوب، تشتهر بشعاب صحية ومواقع مثل أبو دباب حيث يُشاهد أحيانًا الأطوم والسلاحف البحرية.",["أهدأ من منتجعات الشمال.","مشهورة بالشعاب والسلاحف.","أبو دباب مشهور بالأطوم."]],
+        ["محمية رأس محمد","اغطس في واحدة من أغنى المحميات البحرية في البحر الأحمر.","أُعلن رأس محمد محمية طبيعية عام 1983، وهي الأولى في مصر، لحماية شعابه المرجانية وحياته البحرية عند طرف سيناء.",["أول محمية طبيعية في مصر، منذ 1983.","شعاب مرجانية غنية.","رحلة قصيرة من شرم الشيخ."]],
+        ["شواطئ مرسى مطروح","اسبح في مياه فيروزية هادئة على ساحل المتوسط.","مرسى مطروح مدينة على المتوسط تشتهر بخلجان هادئة صافية مثل شاطئ كليوباترا وشاطئ عجيبة، وهي وجهة صيفية شهيرة.",["خلجان فيروزية هادئة.","شاطئا كليوباترا وعجيبة.","أكثر ازدحامًا في الصيف."]],
+        ["دير سانت كاترين","زر واحدًا من أقدم الأديرة العاملة في العالم عند سفح جبل سيناء.","بُني الدير بين عامي 548 و565م في عهد الإمبراطور جستنيان الأول، حول المكان المرتبط في التقليد بموسى والعليقة المشتعلة. وأُدرج في قائمة التراث العالمي لليونسكو عام 2002.",["بُني بين 548 و565م.","موقع تراث عالمي لليونسكو منذ 2002.","من أقدم الأديرة المسيحية المأهولة باستمرار."]],
+        ["معبد سيتي الأول في أبيدوس","اقرأ أسماء 76 ملكًا قديمًا منقوشة على جدار معبد.","بدأ سيتي الأول، الذي حكم نحو 1290 إلى 1279 ق.م، بناء هذا المعبد وأتمه ابنه رمسيس الثاني. وفي ممر منه قائمة أبيدوس للملوك التي تذكر 76 ملكًا من مصر القديمة.",["بدأه سيتي الأول وأتمه رمسيس الثاني.","يضم قائمة أبيدوس بأسماء 76 ملكًا.","مبني على أرض مرتبطة بالإله أوزيريس."]],
+        ["مدينة هابو","تجول في معبد رمسيس الثالث الكبير على البر الغربي للأقصر.","مدينة هابو هو المعبد الجنائزي لرمسيس الثالث، بُني في منتصف القرن الثاني عشر ق.م، وتغطي بوابته وجدرانه كتابات هيروغليفية ونقوش بارزة.",["المعبد الجنائزي لرمسيس الثالث.","بُني في منتصف القرن الثاني عشر ق.م.","جدران مغطاة بالنقوش والهيروغليفية."]]
     ];
     places.forEach((p, i) => {
         const [name, description, story, facts] = ar[i];
         Object.assign(p, { name, description, story, facts, location: `${gov[p.governorate]}، مصر` });
     });
 
-    const dict = Object.assign({}, gov, Object.fromEntries(`Home=الرئيسية|Explore=استكشف|Map=الخريطة|Trip Planner=مخطط الرحلة|Recommendations=الترشيحات|About=عن التطبيق|Favorites=المفضلة|Help=مساعدة|EGYPT=مصر|Discover Egypt=اكتشف مصر|Explore the beauty, history and magic of Egypt. Discover unforgettable destinations and hidden treasures.=استكشف جمال مصر وتاريخها وسحرها.|Explore Places=استكشف الأماكن|Explore Historical Places=استكشف الأماكن التاريخية|Discover Egypt's most remarkable destinations.=اكتشف أروع الأماكن في مصر.|All Governorates=كل المحافظات|Explore Egypt on the Map=استكشف مصر على الخريطة|Search for a destination or governorate and discover its location.=ابحث عن مكان أو محافظة لتعرف موقعه.|Search=بحث|Select any marker to discover a destination.=اضغط على أي علامة لتكتشف المكان.|Plan Your Egyptian Adventure=خطط مغامرتك في مصر|Create a trip that matches your interests.=اعمل رحلة تناسب اهتماماتك.|Choose Governorate=اختر المحافظة|Select a Governorate=اختر محافظة|Choose Experience=اختر نوع التجربة|Select an Experience=اختر تجربة|History=تاريخ|Culture=ثقافة|Number of Days=عدد الأيام|Create My Trip=اعمل رحلتي|Find Your Perfect Destination=اعثر على وجهتك المثالية|Tell us what you like and discover places that match your interests.=قل لنا ما تحب لنرشح لك أماكن.|Preferred Governorate=المحافظة المفضلة|Any Governorate=أي محافظة|What Interests You?=ما الذي يهمك؟|All Categories=كل الأنواع|Your Budget=ميزانيتك|Any Budget=أي ميزانية|Low=قليلة|Medium=متوسطة|High=عالية|Find Destinations=رشح لي أماكن|About Smart Egypt Guide=عن دليل مصر الذكي|Smart Egypt Guide is designed to help travelers discover the beauty, history and cultural heritage of Egypt. Explore destinations, plan your journey and find remarkable places across the country.=دليل مصر الذكي يساعد المسافرين على اكتشاف جمال مصر وتاريخها وتراثها وتخطيط رحلاتهم.|Smart Egypt Guide © 2026=دليل مصر الذكي © 2026|Discover Egypt. Experience History.=اكتشف مصر وعش التاريخ.|View Details=عرض التفاصيل|♡ Save=♡ حفظ|♥ Saved=♥ محفوظ|Directions=الاتجاهات|My Favorites=أماكني المفضلة|Tap ♡ Save on any place to add it here.=اضغط ♡ حفظ على أي مكان ليظهر هنا.|Travel Help=مساعدة السائح|Tap a number to call.=اضغط على الرقم للاتصال.|Tourist Police=شرطة السياحة|Police=الشرطة|Ambulance=الإسعاف|Fire=المطافي|Useful Arabic phrases=عبارات مفيدة|Discover the Story=اعرف الحكاية|Photo Gallery=الصور|Interesting Facts=معلومات مهمة|Your Suggested Trip=رحلتك المقترحة|Recommended For You=مرشح لك|No destinations found.=لا توجد أماكن.|Place not found.=المكان غير موجود.|Image temporarily unavailable=الصورة غير متاحة|Please choose from 1 to 10 days.=اختر من يوم إلى 10 أيام.|Please select a governorate or an experience.=اختر محافظة أو تجربة.|No destinations match your selections.=لا توجد أماكن تطابق اختياراتك.|No matches. Try changing one of your choices.=لا توجد نتائج، غير أحد الاختيارات.|Search for a destination...=ابحث عن مكان...|Search for a place or governorate...=ابحث عن مكان أو محافظة...|Enter number of days=اكتب عدد الأيام|Nature=طبيعة|Adventure=مغامرة`.split("|").map(x => x.split("="))));
+    const dict = Object.assign({}, gov, Object.fromEntries(`Home=الرئيسية|Explore=استكشف|Map=الخريطة|Trip Planner=مخطط الرحلة|Recommendations=الترشيحات|About=عن التطبيق|Favorites=المفضلة|Help=مساعدة|EGYPT=مصر|Discover Egypt=اكتشف مصر|Explore the beauty, history and magic of Egypt. Discover unforgettable destinations and hidden treasures.=استكشف جمال مصر وتاريخها وسحرها.|Explore Places=استكشف الأماكن|Explore Historical Places=استكشف الأماكن التاريخية|Discover Egypt's most remarkable destinations.=اكتشف أروع الأماكن في مصر.|All Governorates=كل المحافظات|Explore Egypt on the Map=استكشف مصر على الخريطة|Search for a destination or governorate and discover its location.=ابحث عن مكان أو محافظة لتعرف موقعه.|Search=بحث|Select any marker to discover a destination.=اضغط على أي علامة لتكتشف المكان.|Plan Your Egyptian Adventure=خطط مغامرتك في مصر|Create a trip that matches your interests.=اعمل رحلة تناسب اهتماماتك.|Choose Governorate=اختر المحافظة|Select a Governorate=اختر محافظة|Choose Experience=اختر نوع التجربة|Select an Experience=اختر تجربة|History=تاريخ|Culture=ثقافة|Number of Days=عدد الأيام|Create My Trip=اعمل رحلتي|Find Your Perfect Destination=اعثر على وجهتك المثالية|Tell us what you like and discover places that match your interests.=قل لنا ما تحب لنرشح لك أماكن.|Preferred Governorate=المحافظة المفضلة|Any Governorate=أي محافظة|What Interests You?=ما الذي يهمك؟|All Categories=كل الأنواع|Your Budget=ميزانيتك|Any Budget=أي ميزانية|Low=قليلة|Medium=متوسطة|High=عالية|Find Destinations=رشح لي أماكن|About Smart Egypt Guide=عن دليل مصر الذكي|Smart Egypt Guide is designed to help travelers discover the beauty, history and cultural heritage of Egypt. Explore destinations, plan your journey and find remarkable places across the country.=دليل مصر الذكي يساعد المسافرين على اكتشاف جمال مصر وتاريخها وتراثها وتخطيط رحلاتهم.|Smart Egypt Guide © 2026=دليل مصر الذكي © 2026|Discover Egypt. Experience History.=اكتشف مصر وعش التاريخ.|View Details=عرض التفاصيل|♡ Save=♡ حفظ|♥ Saved=♥ محفوظ|Directions=الاتجاهات|My Favorites=أماكني المفضلة|Tap ♡ Save on any place to add it here.=اضغط ♡ حفظ على أي مكان ليظهر هنا.|Travel Help=مساعدة السائح|Tap a number to call.=اضغط على الرقم للاتصال.|Tourist Police=شرطة السياحة|Police=الشرطة|Ambulance=الإسعاف|Fire=المطافي|Useful Arabic phrases=عبارات مفيدة|Discover the Story=اعرف الحكاية|Photo Gallery=الصور|Interesting Facts=معلومات مهمة|Your Suggested Trip=رحلتك المقترحة|Recommended For You=مرشح لك|No destinations found.=لا توجد أماكن.|Place not found.=المكان غير موجود.|Image temporarily unavailable=الصورة غير متاحة|Please choose from 1 to 10 days.=اختر من يوم إلى 10 أيام.|Please select a governorate or an experience.=اختر محافظة أو تجربة.|No destinations match your selections.=لا توجد أماكن تطابق اختياراتك.|No matches. Try changing one of your choices.=لا توجد نتائج، غير أحد الاختيارات.|Search for a destination...=ابحث عن مكان...|Search for a place or governorate...=ابحث عن مكان أو محافظة...|Enter number of days=اكتب عدد الأيام|Nature=طبيعة|Adventure=مغامرة|Beach=شاطئ`.split("|").map(x => x.split("="))));
 
     const tr = text => {
         const key = text.replace(/\s+/g, " ").trim();
@@ -508,14 +586,11 @@ if (lang === "ar") {
 // Foreign visitor prices in EGP: [adult, student, note EN, note AR]. Collected 13 Dec 2026.
 const PRICES_DATE = "13 Dec 2026";
 const ticketPrices = {
-    "Great Pyramid of Giza Egypt": [700, 350, "Giza Plateau entry. Entering the Great Pyramid costs extra.", "دخول هضبة الجيزة. دخول الهرم الأكبر من الداخل بتذكرة إضافية."],
-    "Step Pyramid of Djoser Saqqara Egypt": [600, 300, "General Saqqara ticket. Some tombs cost extra.", "تذكرة سقارة العامة. بعض المقابر بتذكرة إضافية."],
-    "Karnak Temple Luxor Egypt": [600, 300, "", ""],
-    "Valley of the Kings Luxor Egypt": [750, 375, "Includes 3 tombs. Some tombs cost extra.", "تشمل 3 مقابر. بعض المقابر بتذكرة إضافية."],
-    "Abu Simbel temples Egypt": [822, 445.5, "Sources differ (750 to 822). Higher price during the Sun Festival.", "المصادر مختلفة (750 إلى 822). السعر أعلى في مهرجان تعامد الشمس."],
-    "Philae Temple Aswan Egypt": [550, 275, "The boat to the island is paid separately.", "المركب للجزيرة بيتدفع منفصل."],
-    "Temple of Horus Edfu Egypt": [550, 275, "", ""],
-    "Citadel of Qaitbay Alexandria Egypt": [200, 100, "", ""]
+    "Great Pyramid of Giza Egypt": [700, 350, "Giza Plateau entry. Entering inside a pyramid costs extra.", "دخول هضبة الجيزة. الدخول داخل الهرم بتذكرة إضافية."],
+    "Karnak Temple Luxor Egypt": [600, 300, "Includes the Karnak Open Museum.", "تشمل متحف الكرنك المفتوح."],
+    "Luxor Temple Egypt": [500, 250, "", ""],
+    "Valley of the Kings Luxor Egypt": [750, 375, "Some tombs cost extra.", "بعض المقابر بتذكرة إضافية."],
+    "Abu Simbel temples Egypt": [750, 375, "On 22 February and 22 October the price is higher (adult 1,200, student 600).", "في 22 فبراير و22 أكتوبر يكون السعر أعلى (البالغ 1200 والطالب 600)."],
 };
 
 const AR = lang === "ar";
@@ -592,3 +667,222 @@ openDetailsByIndex = index => {
     ["nature", "adventure"].forEach(c => menu.insertAdjacentHTML("beforeend",
         `<option value="${c}">${c[0].toUpperCase() + c.slice(1)}</option>`));
 });
+
+/* ===== Detailed history for each place ===== */
+const placeDetails = {
+"Great Pyramid of Giza Egypt": {
+ en: { when: "The three main pyramids were built in the 4th Dynasty, about 2600 to 2500 BC (sources differ by a few decades), for the kings Khufu, Khafre and Menkaure. The Great Pyramid of Khufu dates to around 2560 BC.",
+  name: "Giza comes from the Arabic name of the area on the Nile's west bank. Each pyramid is named after the king it was built for.",
+  story: "For more than 3,800 years the Great Pyramid was the tallest human-made structure on Earth. It originally stood about 147 meters high and is built from an estimated 2.3 million stone blocks. Beside it stand the pyramids of Khafre, Khufu's son, and Menkaure, and the Great Sphinx.",
+  features: ["Three main pyramids and the Great Sphinx.", "The Great Pyramid is the only one of the Seven Wonders of the Ancient World still standing.", "Visitors can see the huge limestone blocks up close."],
+  unique: "Nowhere else combines such old, huge and well-preserved royal tombs next to a modern city." },
+ ar: { when: "بُنيت الأهرامات الثلاثة الكبرى في الأسرة الرابعة، نحو 2600 إلى 2500 قبل الميلاد، للملوك خوفو وخفرع ومنقرع. ويرجع هرم خوفو الأكبر إلى نحو 2560 ق.م.",
+  name: "اسم الجيزة مأخوذ من الاسم العربي للمنطقة على الضفة الغربية للنيل. وكل هرم يحمل اسم الملك الذي بُني له.",
+  story: "ظل الهرم الأكبر أطول بناء صنعه الإنسان لأكثر من 3800 سنة. وكان ارتفاعه الأصلي نحو 147 مترًا، ويتكون من نحو 2.3 مليون كتلة حجرية تقريبًا. وبجواره هرم خفرع ابن خوفو وهرم منقرع وتمثال أبو الهول.",
+  features: ["ثلاثة أهرامات كبرى وتمثال أبو الهول.", "الهرم الأكبر هو العجيبة الوحيدة الباقية من عجائب الدنيا السبع القديمة.", "يمكن رؤية الكتل الحجرية الضخمة عن قرب."],
+  unique: "لا يوجد مكان آخر يجمع مقابر ملكية بهذا القدم والضخامة وحسن الحفظ بجوار مدينة حديثة." } },
+"Citadel of Qaitbay Alexandria Egypt": {
+ en: { when: "Built between 1477 and 1479 AD by the Mamluk Sultan Qaitbay to defend Alexandria's harbor.",
+  name: "It is named after Sultan Al-Ashraf Sayf al-Din Qaitbay, who ordered it built.",
+  story: "It stands on the eastern tip of the ancient island of Pharos, where the famous lighthouse once stood until earthquakes destroyed it. Stones from the ruins were reused in the fort. In 1882, the British fleet bombarded Alexandria during the Urabi revolt, and the fort was heavily damaged before later restoration.",
+  features: ["A medieval sea fortress with towers and a mosque.", "Views over the harbor and the Mediterranean.", "Houses a naval museum."],
+  unique: "It is the fortress built on the very spot of the ancient Lighthouse of Alexandria." },
+ ar: { when: "بُنيت بين عامي 1477 و1479م على يد السلطان المملوكي قايتباي لحماية ميناء الإسكندرية.",
+  name: "سُميت على اسم السلطان الأشرف سيف الدين قايتباي الذي أمر ببنائها.",
+  story: "تقع على الطرف الشرقي لجزيرة فاروس القديمة حيث كان الفنار الشهير قبل أن تدمره الزلازل، وأُعيد استخدام أحجار من أنقاضه في القلعة. وفي عام 1882 قصف الأسطول البريطاني الإسكندرية أثناء الثورة العرابية، وتضررت القلعة كثيرًا قبل ترميمها لاحقًا.",
+  features: ["قلعة بحرية من العصور الوسطى بها أبراج ومسجد.", "إطلالة على الميناء والبحر المتوسط.", "تضم متحفًا بحريًا."],
+  unique: "هي القلعة المبنية في نفس موقع فنار الإسكندرية القديم." } },
+"Abu Simbel temples Egypt": {
+ en: { when: "Carved into the rock around 1264 BC under Ramses II, over about 20 years.",
+  name: "Its ancient name was 'Temple of Ramesses, Beloved by Amun'. The modern name comes from the nearby village of Abu Simbel.",
+  story: "Ramses II built the Great Temple to show his power and honor the gods. When Lake Nasser threatened to flood the temples, a UNESCO campaign cut them into blocks between 1964 and 1968 and rebuilt them about 65 meters higher and 200 meters further from the river. The new site was inaugurated on 22 September 1968.",
+  features: ["Four giant statues of Ramses II at the entrance.", "A smaller temple for Queen Nefertari and the goddess Hathor.", "The sun reaches the inner sanctuary on two days each year, 22 February and 22 October."],
+  unique: "A whole temple moved to save it from the water, with sunlight lining up with the sanctuary." },
+ ar: { when: "نُحت في الصخر نحو 1264 ق.م في عهد رمسيس الثاني، واستغرق نحو 20 سنة.",
+  name: "كان اسمه القديم معبد رمسيس محبوب آمون، والاسم الحديث مأخوذ من قرية أبو سمبل القريبة.",
+  story: "بنى رمسيس الثاني المعبد الكبير ليُظهر قوته ويكرّم الآلهة. وحين هددت بحيرة ناصر بإغراق المعابد، قطعتها حملة لليونسكو بين 1964 و1968 إلى كتل وأعادت بناءها على ارتفاع نحو 65 مترًا وبعد نحو 200 متر عن النهر، وافتُتح الموقع الجديد في 22 سبتمبر 1968.",
+  features: ["أربعة تماثيل ضخمة لرمسيس الثاني عند المدخل.", "معبد أصغر للملكة نفرتاري والإلهة حتحور.", "تصل الشمس إلى قدس الأقداس مرتين في العام، 22 فبراير و22 أكتوبر."],
+  unique: "معبد كامل نُقل لإنقاذه من المياه، وتتعامد الشمس فيه على قدس الأقداس." } },
+"Bibliotheca Alexandrina Egypt exterior": {
+ en: { when: "The modern library opened on 16 October 2002. The ancient Library of Alexandria was founded in the early 3rd century BC.",
+  name: "Bibliotheca Alexandrina is Latin for the Library of Alexandria, named to revive the famous ancient library.",
+  story: "The ancient library was one of the greatest centers of learning in the ancient world. The new building was designed by the Norwegian architecture firm Snøhetta after an international competition and was built next to the sea, near where the old library is believed to have stood.",
+  features: ["A tilted disc-shaped building facing the sea.", "An outer wall of Aswan granite carved with letters from many alphabets.", "About 2,000 reading seats, plus museums and a planetarium."],
+  unique: "A modern library built to bring back the spirit of the ancient one." },
+ ar: { when: "افتُتحت المكتبة الحديثة في 16 أكتوبر 2002. أما مكتبة الإسكندرية القديمة فتأسست في أوائل القرن الثالث قبل الميلاد.",
+  name: "اسمها اللاتيني Bibliotheca Alexandrina يعني مكتبة الإسكندرية، وسُميت هكذا لإحياء المكتبة القديمة الشهيرة.",
+  story: "كانت المكتبة القديمة من أعظم مراكز العلم في العالم القديم. وصمم المبنى الجديد مكتب سنوهيتا النرويجي بعد مسابقة دولية، وأُقيم على البحر قرب المكان الذي يُعتقد أن المكتبة القديمة كانت فيه.",
+  features: ["مبنى على شكل قرص مائل يطل على البحر.", "جدار من جرانيت أسوان منقوش بحروف من أبجديات كثيرة.", "نحو 2000 مقعد للقراءة، إضافة إلى متاحف وقبة سماوية."],
+  unique: "مكتبة حديثة بُنيت لتعيد روح المكتبة القديمة." } },
+"Karnak Temple Luxor Egypt": {
+ en: { when: "Built and expanded by many kings over many centuries. The Great Hypostyle Hall was begun by Seti I and completed by Ramses II in the 13th century BC, and the Akh-menu was built by Thutmose III (about 1479 to 1425 BC).",
+  name: "Its ancient name was Ipet-Sut, which means 'the most select of places'.",
+  story: "Karnak was the main temple of the god Amun-Ra, and kings kept adding halls, gates and obelisks to show their devotion. A processional way lined with sphinxes linked it to Luxor Temple for the yearly Opet Festival, and the restored Avenue of Sphinxes was opened to visitors in November 2021.",
+  features: ["The Great Hypostyle Hall with 134 giant columns.", "Obelisks, sacred lake and many gates.", "The Avenue of Sphinxes linking it to Luxor Temple."],
+  unique: "One of the largest religious complexes ever built, added to by kings for centuries." },
+ ar: { when: "بناه وتوسع فيه ملوك كثيرون على مدى قرون. بدأ سيتي الأول قاعة الأعمدة الكبرى وأتمها رمسيس الثاني في القرن الثالث عشر ق.م، وبنى تحتمس الثالث (نحو 1479 إلى 1425 ق.م) قاعة الأخ-منو.",
+  name: "كان اسمه القديم إيبيت سوت، ومعناه أخص الأماكن.",
+  story: "كان الكرنك المعبد الرئيسي للإله آمون رع، وظل الملوك يضيفون إليه قاعات وبوابات ومسلات تعبيرًا عن إخلاصهم. وكان يربطه بمعبد الأقصر طريق الكباش في عيد الأوبت السنوي، وافتُتح الطريق بعد ترميمه للزوار في نوفمبر 2021.",
+  features: ["قاعة الأعمدة الكبرى بها 134 عمودًا ضخمًا.", "مسلات وبحيرة مقدسة وبوابات عديدة.", "طريق الكباش الذي يربطه بمعبد الأقصر."],
+  unique: "من أكبر المجمعات الدينية التي بُنيت في التاريخ، وأضاف إليها الملوك قرونًا." } }
+};
+
+const DL = lang === "ar" ? { when: "متى بُني؟", name: "لماذا سُمي بهذا الاسم؟", story: "القصة والأحداث", heroes: "الأبطال والشهداء",
+    features: "أهم المزايا", unique: "ما الذي يميزه؟", check: "المعلومات التاريخية من مصادر عامة، وراجعها من مصدر موثوق قبل النشر." }
+  : { when: "When was it built?", name: "Why is it called this?", story: "History and events", heroes: "Heroes and martyrs",
+    features: "Main highlights", unique: "What makes it special?", check: "Historical information comes from general sources. Check it against a trusted source before publishing." };
+
+const openWithDetails = openDetailsByIndex;
+openDetailsByIndex = index => {
+    openWithDetails(index);
+    const d = placeDetails[places[index].imageQuery]?.[lang === "ar" ? "ar" : "en"];
+    if (!d) return;
+    const part = (title, text) => text ? `<h3>${title}</h3><p>${text}</p>` : "";
+    $("detailsContent").insertAdjacentHTML("beforeend",
+        part(DL.when, d.when) + part(DL.name, d.name) + part(DL.story, d.story) + part(DL.heroes, d.heroes) +
+        `<h3>${DL.features}</h3><ul>${d.features.map(f => `<li>${f}</li>`).join("")}</ul>` + part(DL.unique, d.unique));
+};
+
+
+/* ===== More governorates and the beach experience ===== */
+["governorateFilter", "tripGovernorate", "recommendGovernorate"].forEach(id =>
+    ["Cairo", "Qena", "Red Sea", "South Sinai"].forEach(g =>
+        $(id)?.insertAdjacentHTML("beforeend", `<option value="${g}">${g}</option>`)));
+["tripType", "recommendCategory"].forEach(id =>
+    $(id)?.insertAdjacentHTML("beforeend", `<option value="beach">Beach</option>`));
+
+/* ===== Short, inviting card text ===== */
+const hooks = {
+"Great Pyramid of Giza Egypt": [
+"Stand at the foot of the last ancient wonder still standing.",
+"قف عند قدم آخر عجائب الدنيا القديمة الباقية."
+],
+"Step Pyramid of Djoser Saqqara Egypt": [
+"Meet Egypt's first great stone pyramid, the Step Pyramid of Djoser.",
+"قابل أول هرم حجري عظيم في مصر، هرم زوسر المدرج."
+],
+"Karnak Temple Luxor Egypt": [
+"Lose yourself in a forest of giant stone columns.",
+"تُه بين غابة من الأعمدة الحجرية العملاقة."
+],
+"Valley of the Kings Luxor Egypt": [
+"Go underground into the painted tombs of the pharaohs.",
+"انزل إلى مقابر الفراعنة الملونة تحت الأرض."
+],
+"Abu Simbel temples Egypt": [
+"See four giant statues of Ramses II greet the sun.",
+"شاهد أربعة تماثيل عملاقة لرمسيس الثاني تستقبل الشمس."
+],
+"Philae Temple Aswan Egypt": [
+"Sail to a temple on an island in the Nile.",
+"أبحر إلى معبد على جزيرة في النيل."
+],
+"Temple of Horus Edfu Egypt": [
+"Walk through one of Egypt's best-preserved temples.",
+"تجول في أحد أفضل المعابد المحفوظة في مصر."
+],
+"Nubian Village Aswan colorful houses Egypt": [
+"Wander among bright Nubian houses beside the Nile.",
+"تجول بين البيوت النوبية الملونة على النيل."
+],
+"Citadel of Qaitbay Alexandria Egypt": [
+"Watch the sea from a fort on the old lighthouse's site.",
+"شاهد البحر من قلعة في موقع الفنار القديم."
+],
+"Bibliotheca Alexandrina Egypt exterior": [
+"Step into a modern library that revives an ancient legend.",
+"ادخل مكتبة حديثة تُحيي أسطورة قديمة."
+],
+"Montaza Palace Gardens Alexandria Egypt": [
+"Stroll through palace gardens beside the Mediterranean.",
+"تمشَّ في حدائق القصر على المتوسط."
+],
+"Siwa Oasis Egypt": [
+"Escape to a quiet desert oasis of palms and salt lakes.",
+"اهرب إلى واحة صحراوية هادئة من النخيل وبحيرات الملح."
+],
+"Wadi Al-Hitan Whale Valley Egypt": [
+"Walk among whale fossils in the middle of the desert.",
+"تمشَّ بين حفريات الحيتان في قلب الصحراء."
+],
+"White Desert National Park Egypt": [
+"Camp among white chalk rocks that look like another planet.",
+"بِت بين صخور طباشيرية بيضاء كأنها كوكب آخر."
+],
+"Hot air balloon Luxor Egypt": [
+"Drift over temples and the Nile at sunrise.",
+"حلّق فوق المعابد والنيل وقت الشروق."
+],
+"Luxor Temple Egypt": [
+"See a temple on the Nile glow at night.",
+"شاهد معبدًا على النيل يتوهج ليلًا."
+],
+"Temple of Hatshepsut Deir el-Bahari": [
+"Face a queen's temple carved into the cliffs.",
+"قف أمام معبد ملكة منحوت في الجبل."
+],
+"Colossi of Memnon Luxor": [
+"Meet two giants that have watched over Luxor for more than 3,000 years.",
+"قابل عملاقين يحرسان الأقصر منذ أكثر من 3000 سنة."
+],
+"Dendera Temple Egypt": [
+"Look up at a temple ceiling painted with the sky.",
+"انظر إلى سقف معبد مرسوم عليه السماء."
+],
+"Kom Ombo Temple Egypt": [
+"Visit a rare temple shared by the crocodile god and Horus.",
+"زر معبدًا نادرًا يجمع إله التمساح وحورس."
+],
+"Grand Egyptian Museum Giza": [
+"Discover Tutankhamun's treasures beside the pyramids.",
+"اكتشف كنوز توت عنخ آمون بجوار الأهرامات."
+],
+"Dahshur Pyramids Egypt": [
+"See ancient pyramids with far fewer crowds.",
+"شاهد أهرامات قديمة بعيدًا عن الزحام."
+],
+"Cairo Citadel Egypt": [
+"Climb above Cairo for domes, minarets and views.",
+"اصعد فوق القاهرة لترى القباب والمآذن."
+],
+"Hurghada Red Sea Egypt": [
+"Dive into the Red Sea, then relax on the beach.",
+"اغطس في البحر الأحمر ثم استرح على الشاطئ."
+],
+"Sharm El Sheikh Egypt": [
+"Snorkel over colorful reefs by day, enjoy the city at night.",
+"استمتع بالسنوركل فوق الشعاب نهارًا والمدينة ليلًا."
+],
+"Dahab Sinai Egypt": [
+"Slow down in a relaxed seaside town.",
+"اهدأ في بلدة ساحلية هادئة."
+],
+"Marsa Alam Red Sea Egypt": [
+"Look for sea turtles and dugongs in the quiet south.",
+"ابحث عن السلاحف والأطوم في الجنوب الهادئ."
+],
+"Ras Mohammed National Park": [
+"Dive in Egypt's first national park.",
+"اغطس في أول محمية طبيعية في مصر."
+],
+"Marsa Matrouh beach Egypt": [
+"Swim in clear turquoise water on the Mediterranean.",
+"اسبح في مياه فيروزية صافية على المتوسط."
+],
+"Saint Catherine's Monastery Sinai": [
+"Visit one of the world's oldest working monasteries.",
+"زر واحدًا من أقدم الأديرة العاملة في العالم."
+]
+};
+places.forEach(p => { const h = hooks[p.imageQuery]; if (h) p.description = h[lang === "ar" ? 1 : 0]; });
+displayPlaces();
+
+/* ===== Sohag and extra card text ===== */
+["governorateFilter", "tripGovernorate", "recommendGovernorate"].forEach(id =>
+    $(id)?.insertAdjacentHTML("beforeend", `<option value="Sohag">Sohag</option>`));
+Object.assign(hooks, {
+    "Temple of Seti I Abydos": ["Read the names of 76 ancient kings carved on a temple wall.", "اقرأ أسماء 76 ملكًا قديمًا منقوشة على جدار معبد."],
+    "Medinet Habu Luxor": ["Walk through the great temple of Ramses III, covered in carvings.", "تجول في معبد رمسيس الثالث الكبير المغطى بالنقوش."]
+});
+places.forEach(p => { const h = hooks[p.imageQuery]; if (h) p.description = h[lang === "ar" ? 1 : 0]; });
+displayPlaces();
