@@ -50,10 +50,22 @@ const places = [
         "Enjoy beautiful gardens, historic architecture and Mediterranean coastal scenery.",
         "Montaza Gardens are known for their green landscapes and royal palaces overlooking the Mediterranean.",
         ["Located on Alexandria's coast.", "Known for its gardens and historic palace.", "A popular recreational destination."]),
-    place("Siwa Oasis", "Matrouh", "Matrouh", "culture", "medium high", [29.2032, 25.5195], "Siwa Oasis Egypt salt lakes palm trees",
+    place("Siwa Oasis", "Matrouh", "Matrouh", "culture", "medium high", [29.2032, 25.5195], "Siwa Oasis Egypt",
         "Discover a peaceful desert oasis known for its natural beauty and distinctive local culture.",
         "Siwa is famous for its palm groves, salt lakes, traditional architecture and unique heritage.",
-        ["Famous for its salt lakes.", "Known for palm trees and natural springs.", "Home to a distinctive local culture."])
+        ["Famous for its salt lakes.", "Known for palm trees and natural springs.", "Home to a distinctive local culture."]),
+    place("Wadi Al-Hitan (Whale Valley)", "Fayoum", "Fayoum", "nature history", "low medium", [29.27, 30.04], "Wadi Al-Hitan Whale Valley Egypt",
+        "Walk through a desert valley filled with fossils of ancient whales.",
+        "Wadi Al-Hitan preserves fossils that show how whales evolved from land animals into sea creatures, in the middle of the desert.",
+        ["A UNESCO World Heritage Site.", "Famous for ancient whale fossils.", "Part of a protected area in Fayoum."]),
+    place("White Desert", "Farafra, New Valley", "New Valley", "nature", "medium high", [27.33, 28.13], "White Desert National Park Egypt",
+        "See white chalk rock formations shaped by wind, and camp under the stars.",
+        "The White Desert near Farafra Oasis looks like another planet, with chalk rocks that glow at sunrise and sunset.",
+        ["Famous for its chalk rock formations.", "Popular for overnight desert camping.", "A protected natural area."]),
+    place("Hot Air Balloons in Luxor", "Luxor", "Luxor", "adventure culture", "medium high", [25.72, 32.6], "Hot air balloon Luxor Egypt",
+        "Float over temples, farmland and the Nile at sunrise.",
+        "Balloon flights over Luxor's west bank start early in the morning and give a unique view of the ancient monuments.",
+        ["Flights usually take place at sunrise.", "Great views of the Nile and the west bank.", "Weather can cancel flights, so keep your plans flexible."])
 ];
 
 /* 2. HELPERS */
@@ -76,26 +88,53 @@ function imageHTML(item, url, className = "") {
 }
 
 /* 3. IMAGES */
+async function searchCommons(query) {
+    const params = new URLSearchParams({
+        action: "query", generator: "search", gsrsearch: query,
+        gsrnamespace: "6", gsrlimit: "30", prop: "imageinfo",
+        iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*"
+    });
+    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+    if (!response.ok) throw new Error("Image request failed");
+    const data = await response.json();
+    return Object.values(data.query?.pages || {})
+        .sort((x, y) => x.index - y.index)
+        .map(page => page.imageinfo?.[0])
+        .filter(info => info?.mime === "image/jpeg")
+        .map(info => info.thumburl || info.url);
+}
+
+async function searchCommons(query) {
+    const params = new URLSearchParams({
+        action: "query", generator: "search", gsrsearch: query,
+        gsrnamespace: "6", gsrlimit: "24", prop: "imageinfo",
+        iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*"
+    });
+    const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
+    if (!response.ok) throw new Error("Image request failed");
+    const data = await response.json();
+    return Object.values(data.query?.pages || {})
+        .sort((x, y) => x.index - y.index)
+        .map(page => page.imageinfo?.[0])
+        .filter(info => info?.mime === "image/jpeg")
+        .map(info => info.thumburl || info.url);
+}
+
 async function loadImagesForPlace(item) {
-    try {
-        const params = new URLSearchParams({
-            action: "query", generator: "search", gsrsearch: item.imageQuery,
-            gsrnamespace: "6", gsrlimit: "24", prop: "imageinfo",
-            iiprop: "url|mime", iiurlwidth: "900", format: "json", origin: "*"
-        });
-        const response = await fetch("https://commons.wikimedia.org/w/api.php?" + params);
-        if (!response.ok) throw new Error("Image request failed");
-        const data = await response.json();
-        item.images = Object.values(data.query?.pages || {})
-            .sort((x, y) => x.index - y.index)
-            .map(page => page.imageinfo?.[0])
-            .filter(info => info?.mime === "image/jpeg")
-            .map(info => info.thumburl || info.url)
-            .slice(0, 6);
-    } catch (error) {
-        console.error("Image loading error:", item.imageQuery, error);
-        item.images = [];
+    const words = item.imageQuery.split(" ");
+    const queries = [item.imageQuery, words.slice(0, 3).join(" "), words.slice(0, 2).join(" ")];
+    const images = [];
+    for (const query of queries) {
+        try {
+            for (const url of await searchCommons(query)) {
+                if (!images.includes(url)) images.push(url);
+            }
+        } catch (error) {
+            console.error("Image loading error:", query, error);
+        }
+        if (images.length >= 6) break;
     }
+    item.images = images.slice(0, 6);
 }
 
 /* 4. CARDS AND FILTER */
@@ -381,7 +420,7 @@ document.getElementById("langBtn").addEventListener("click", () => {
 });
 
 if (lang === "ar") {
-    const gov = { Giza:"الجيزة", Luxor:"الأقصر", Aswan:"أسوان", Alexandria:"الإسكندرية", Matrouh:"مطروح" };
+    const gov = { Giza:"الجيزة", Luxor:"الأقصر", Aswan:"أسوان", Alexandria:"الإسكندرية", Matrouh:"مطروح", Fayoum:"الفيوم", "New Valley":"الوادي الجديد" };
     const ar = [
         ["أهرامات الجيزة","اكتشف الأهرامات العظيمة، من أروع إنجازات الحضارة المصرية القديمة.","تقف أهرامات الجيزة منذ آلاف السنين رمزًا لمصر القديمة وتلهم الزوار من كل العالم.",["تضم هرم خوفو الأكبر.","منها إحدى عجائب الدنيا السبع القديمة.","مثال مذهل للهندسة القديمة."]],
         ["منطقة سقارة","استكشف جبانة سقارة وهرم زوسر المدرج الشهير.","سقارة من أهم المواقع الأثرية، وهرمها المدرج علامة فارقة في بناء الأهرامات.",["تضم هرم زوسر المدرج.","من أقدم المجموعات الهرمية.","بها مقابر قديمة كثيرة."]],
@@ -394,14 +433,17 @@ if (lang === "ar") {
         ["قلعة قايتباي","اكتشف حصنًا تاريخيًا يطل على البحر المتوسط.","بنيت في القرن الخامس عشر بموقع مرتبط بفنار الإسكندرية القديم.",["بنيت في القرن الخامس عشر.","تطل على البحر المتوسط.","قرب موقع الفنار القديم."]],
         ["مكتبة الإسكندرية","استكشف صرحًا ثقافيًا مستوحى من المكتبة القديمة.","تحتفي بالمعرفة والعلم والثقافة من خلال مكتبتها ومتاحفها ومعارضها.",["افتتحت عام 2002.","مستوحاة من المكتبة القديمة.","تستضيف أنشطة ثقافية وعلمية."]],
         ["حدائق المنتزه","استمتع بالحدائق والعمارة التاريخية وساحل المتوسط.","تشتهر بمساحاتها الخضراء وقصورها الملكية المطلة على البحر.",["تقع على ساحل الإسكندرية.","مشهورة بحدائقها وقصرها.","مكان ترفيهي محبوب."]],
-        ["واحة سيوة","اكتشف واحة هادئة بجمالها الطبيعي وثقافتها المميزة.","تشتهر ببساتين النخيل وبحيرات الملح وعمارتها وتراثها.",["مشهورة ببحيرات الملح.","بها نخيل وعيون طبيعية.","لها ثقافة محلية مميزة."]]
+        ["واحة سيوة","اكتشف واحة هادئة بجمالها الطبيعي وثقافتها المميزة.","تشتهر ببساتين النخيل وبحيرات الملح وعمارتها وتراثها.",["مشهورة ببحيرات الملح.","بها نخيل وعيون طبيعية.","لها ثقافة محلية مميزة."]],
+        ["وادي الحيتان","تجول في وادٍ صحراوي مليء بحفريات الحيتان القديمة.","يحتفظ بحفريات توضح كيف تطورت الحيتان من حيوانات برية إلى بحرية، وسط الصحراء.",["موقع تراث عالمي لليونسكو.","مشهور بحفريات الحيتان القديمة.","جزء من محمية طبيعية بالفيوم."]],
+        ["الصحراء البيضاء","شاهد تكوينات صخور طباشيرية صنعتها الرياح، وبت تحت النجوم.","تشبه الصحراء البيضاء قرب واحة الفرافرة كوكبًا آخر، وتتوهج صخورها عند الشروق والغروب.",["مشهورة بتكويناتها الطباشيرية.","محبوبة للتخييم الليلي.","منطقة محمية طبيعية."]],
+        ["رحلات المناطيد في الأقصر","حلق فوق المعابد والمزارع والنيل وقت الشروق.","تبدأ رحلات المناطيد فوق البر الغربي في الأقصر مبكرًا وتمنحك منظرًا فريدًا للآثار.",["الرحلات غالبًا وقت الشروق.","مناظر رائعة للنيل والبر الغربي.","الطقس قد يلغي الرحلة، فخلّ خطتك مرنة."]]
     ];
     places.forEach((p, i) => {
         const [name, description, story, facts] = ar[i];
         Object.assign(p, { name, description, story, facts, location: `${gov[p.governorate]}، مصر` });
     });
 
-    const dict = Object.assign({}, gov, Object.fromEntries(`Home=الرئيسية|Explore=استكشف|Map=الخريطة|Trip Planner=مخطط الرحلة|Recommendations=الترشيحات|About=عن التطبيق|Favorites=المفضلة|Help=مساعدة|EGYPT=مصر|Discover Egypt=اكتشف مصر|Explore the beauty, history and magic of Egypt. Discover unforgettable destinations and hidden treasures.=استكشف جمال مصر وتاريخها وسحرها.|Explore Places=استكشف الأماكن|Explore Historical Places=استكشف الأماكن التاريخية|Discover Egypt's most remarkable destinations.=اكتشف أروع الأماكن في مصر.|All Governorates=كل المحافظات|Explore Egypt on the Map=استكشف مصر على الخريطة|Search for a destination or governorate and discover its location.=ابحث عن مكان أو محافظة لتعرف موقعه.|Search=بحث|Select any marker to discover a destination.=اضغط على أي علامة لتكتشف المكان.|Plan Your Egyptian Adventure=خطط مغامرتك في مصر|Create a trip that matches your interests.=اعمل رحلة تناسب اهتماماتك.|Choose Governorate=اختر المحافظة|Select a Governorate=اختر محافظة|Choose Experience=اختر نوع التجربة|Select an Experience=اختر تجربة|History=تاريخ|Culture=ثقافة|Number of Days=عدد الأيام|Create My Trip=اعمل رحلتي|Find Your Perfect Destination=اعثر على وجهتك المثالية|Tell us what you like and discover places that match your interests.=قل لنا ما تحب لنرشح لك أماكن.|Preferred Governorate=المحافظة المفضلة|Any Governorate=أي محافظة|What Interests You?=ما الذي يهمك؟|All Categories=كل الأنواع|Your Budget=ميزانيتك|Any Budget=أي ميزانية|Low=قليلة|Medium=متوسطة|High=عالية|Find Destinations=رشح لي أماكن|About Smart Egypt Guide=عن دليل مصر الذكي|Smart Egypt Guide is designed to help travelers discover the beauty, history and cultural heritage of Egypt. Explore destinations, plan your journey and find remarkable places across the country.=دليل مصر الذكي يساعد المسافرين على اكتشاف جمال مصر وتاريخها وتراثها وتخطيط رحلاتهم.|Smart Egypt Guide © 2026=دليل مصر الذكي © 2026|Discover Egypt. Experience History.=اكتشف مصر وعش التاريخ.|View Details=عرض التفاصيل|♡ Save=♡ حفظ|♥ Saved=♥ محفوظ|Directions=الاتجاهات|My Favorites=أماكني المفضلة|Tap ♡ Save on any place to add it here.=اضغط ♡ حفظ على أي مكان ليظهر هنا.|Travel Help=مساعدة السائح|Tap a number to call.=اضغط على الرقم للاتصال.|Tourist Police=شرطة السياحة|Police=الشرطة|Ambulance=الإسعاف|Fire=المطافي|Useful Arabic phrases=عبارات مفيدة|Discover the Story=اعرف الحكاية|Photo Gallery=الصور|Interesting Facts=معلومات مهمة|Your Suggested Trip=رحلتك المقترحة|Recommended For You=مرشح لك|No destinations found.=لا توجد أماكن.|Place not found.=المكان غير موجود.|Image temporarily unavailable=الصورة غير متاحة|Please choose from 1 to 10 days.=اختر من يوم إلى 10 أيام.|Please select a governorate or an experience.=اختر محافظة أو تجربة.|No destinations match your selections.=لا توجد أماكن تطابق اختياراتك.|No matches. Try changing one of your choices.=لا توجد نتائج، غير أحد الاختيارات.|Search for a destination...=ابحث عن مكان...|Search for a place or governorate...=ابحث عن مكان أو محافظة...|Enter number of days=اكتب عدد الأيام`.split("|").map(x => x.split("="))));
+    const dict = Object.assign({}, gov, Object.fromEntries(`Home=الرئيسية|Explore=استكشف|Map=الخريطة|Trip Planner=مخطط الرحلة|Recommendations=الترشيحات|About=عن التطبيق|Favorites=المفضلة|Help=مساعدة|EGYPT=مصر|Discover Egypt=اكتشف مصر|Explore the beauty, history and magic of Egypt. Discover unforgettable destinations and hidden treasures.=استكشف جمال مصر وتاريخها وسحرها.|Explore Places=استكشف الأماكن|Explore Historical Places=استكشف الأماكن التاريخية|Discover Egypt's most remarkable destinations.=اكتشف أروع الأماكن في مصر.|All Governorates=كل المحافظات|Explore Egypt on the Map=استكشف مصر على الخريطة|Search for a destination or governorate and discover its location.=ابحث عن مكان أو محافظة لتعرف موقعه.|Search=بحث|Select any marker to discover a destination.=اضغط على أي علامة لتكتشف المكان.|Plan Your Egyptian Adventure=خطط مغامرتك في مصر|Create a trip that matches your interests.=اعمل رحلة تناسب اهتماماتك.|Choose Governorate=اختر المحافظة|Select a Governorate=اختر محافظة|Choose Experience=اختر نوع التجربة|Select an Experience=اختر تجربة|History=تاريخ|Culture=ثقافة|Number of Days=عدد الأيام|Create My Trip=اعمل رحلتي|Find Your Perfect Destination=اعثر على وجهتك المثالية|Tell us what you like and discover places that match your interests.=قل لنا ما تحب لنرشح لك أماكن.|Preferred Governorate=المحافظة المفضلة|Any Governorate=أي محافظة|What Interests You?=ما الذي يهمك؟|All Categories=كل الأنواع|Your Budget=ميزانيتك|Any Budget=أي ميزانية|Low=قليلة|Medium=متوسطة|High=عالية|Find Destinations=رشح لي أماكن|About Smart Egypt Guide=عن دليل مصر الذكي|Smart Egypt Guide is designed to help travelers discover the beauty, history and cultural heritage of Egypt. Explore destinations, plan your journey and find remarkable places across the country.=دليل مصر الذكي يساعد المسافرين على اكتشاف جمال مصر وتاريخها وتراثها وتخطيط رحلاتهم.|Smart Egypt Guide © 2026=دليل مصر الذكي © 2026|Discover Egypt. Experience History.=اكتشف مصر وعش التاريخ.|View Details=عرض التفاصيل|♡ Save=♡ حفظ|♥ Saved=♥ محفوظ|Directions=الاتجاهات|My Favorites=أماكني المفضلة|Tap ♡ Save on any place to add it here.=اضغط ♡ حفظ على أي مكان ليظهر هنا.|Travel Help=مساعدة السائح|Tap a number to call.=اضغط على الرقم للاتصال.|Tourist Police=شرطة السياحة|Police=الشرطة|Ambulance=الإسعاف|Fire=المطافي|Useful Arabic phrases=عبارات مفيدة|Discover the Story=اعرف الحكاية|Photo Gallery=الصور|Interesting Facts=معلومات مهمة|Your Suggested Trip=رحلتك المقترحة|Recommended For You=مرشح لك|No destinations found.=لا توجد أماكن.|Place not found.=المكان غير موجود.|Image temporarily unavailable=الصورة غير متاحة|Please choose from 1 to 10 days.=اختر من يوم إلى 10 أيام.|Please select a governorate or an experience.=اختر محافظة أو تجربة.|No destinations match your selections.=لا توجد أماكن تطابق اختياراتك.|No matches. Try changing one of your choices.=لا توجد نتائج، غير أحد الاختيارات.|Search for a destination...=ابحث عن مكان...|Search for a place or governorate...=ابحث عن مكان أو محافظة...|Enter number of days=اكتب عدد الأيام|Nature=طبيعة|Adventure=مغامرة`.split("|").map(x => x.split("="))));
 
     const tr = text => {
         const key = text.replace(/\s+/g, " ").trim();
@@ -537,3 +579,16 @@ openDetailsByIndex = index => {
            <p class="price-note">${TX.note} ${officialLink}</p>`
         : `<p>${TX.none}</p>`));
 };
+
+/* ===== New governorates and experiences in the menus ===== */
+["governorateFilter", "tripGovernorate", "recommendGovernorate"].forEach(id => {
+    const menu = $(id);
+    if (!menu) return;
+    ["Fayoum", "New Valley"].forEach(g => menu.insertAdjacentHTML("beforeend", `<option value="${g}">${g}</option>`));
+});
+["tripType", "recommendCategory"].forEach(id => {
+    const menu = $(id);
+    if (!menu) return;
+    ["nature", "adventure"].forEach(c => menu.insertAdjacentHTML("beforeend",
+        `<option value="${c}">${c[0].toUpperCase() + c.slice(1)}</option>`));
+});
