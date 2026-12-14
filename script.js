@@ -886,3 +886,230 @@ Object.assign(hooks, {
 });
 places.forEach(p => { const h = hooks[p.imageQuery]; if (h) p.description = h[lang === "ar" ? 1 : 0]; });
 displayPlaces();
+
+/* ===== Smart search (Arabic + English) and tourist guide chat ===== */
+const aliases = [
+ "الاهرامات اهرامات الجيزه هرم خوفو ابو الهول pyramids giza sphinx cheops khufu",
+ "سقاره هرم زوسر المدرج saqqara sakkara djoser step pyramid",
+ "الكرنك معبد الكرنك karnak amun",
+ "وادي الملوك مقابر الفراعنه توت عنخ امون valley kings tombs tutankhamun",
+ "ابو سمبل رمسيس abu simbel ramses nubia",
+ "فيله ايزيس philae isis",
+ "ادفو حورس edfu horus",
+ "القريه النوبيه النوبه nubian village nubia",
+ "قلعه قايتباي الفنار qaitbay citadel lighthouse pharos fort",
+ "مكتبه الاسكندريه bibliotheca library alexandria",
+ "المنتزه حدائق المنتزه montaza gardens palace",
+ "سيوه واحه سيوه siwa oasis",
+ "وادي الحيتان الفيوم wadi hitan whale valley fayoum",
+ "الصحراء البيضاء الفرافره white desert farafra",
+ "المناطيد منطاد بالون الاقصر balloon balloons hot air luxor",
+ "معبد الاقصر luxor temple",
+ "حتشبسوت معبد حتشبسوت الدير البحري hatshepsut deir bahari",
+ "تمثالا ممنون ممنون colossi memnon",
+ "دندره حتحور dendera hathor",
+ "كوم امبو kom ombo sobek",
+ "المتحف المصري الكبير متحف gem grand egyptian museum",
+ "دهشور الهرم المنحني الهرم الاحمر dahshur bent red pyramid",
+ "قلعه صلاح الدين القلعه القاهره salah din citadel saladin cairo",
+ "الغردقه البحر الاحمر hurghada red sea",
+ "شرم الشيخ sharm sheikh sinai",
+ "دهب dahab blue hole",
+ "مرسي علم marsa alam turtles",
+ "راس محمد محميه ras mohammed national park",
+ "مرسي مطروح شواطي شواطئ مطروح matrouh beach cleopatra agiba",
+ "سانت كاترين دير سانت كاترين جبل سيناء catherine monastery sinai moses",
+ "ابيدوس سيتي الاول abydos seti",
+ "مدينه هابو رمسيس الثالث medinet habu ramses"
+];
+const govWords = { Giza: "الجيزه giza", Luxor: "الاقصر luxor", Aswan: "اسوان aswan", Alexandria: "الاسكندريه alexandria",
+    Matrouh: "مطروح matrouh", Fayoum: "الفيوم fayoum", "New Valley": "الوادي الجديد new valley", Qena: "قنا qena",
+    Cairo: "القاهره cairo", "Red Sea": "البحر الاحمر red sea", "South Sinai": "جنوب سيناء سيناء south sinai sinai", Sohag: "سوهاج sohag" };
+const catWords = { history: "تاريخ تاريخي اثار اثري history historical ancient archaeological", culture: "ثقافه culture",
+    nature: "طبيعه nature", beach: "شاطي شواطي شاطئ شواطئ بحر beach beaches sea coast", adventure: "مغامره adventure" };
+const stopWords = new Set(("the and for you what how can where when are with this that about tell me egypt مصر ايه ازاي فين هل ممكن عايز عايزه عاوز اريد " +
+    "اعرف عن لو سمحت من في على الي").split(" "));
+
+const normalize = t => String(t).toLowerCase().replace(/[\u064B-\u065F\u0640]/g, "").replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/ئ/g, "ي").replace(/ؤ/g, "و").replace(/[^\p{L}\p{N}\s]/gu, " ");
+const tokens = t => normalize(t).split(/\s+/).filter(w => w.length > 2).map(w => w.startsWith("ال") && w.length > 4 ? w.slice(2) : w);
+const isArabicText = t => /[\u0600-\u06FF]/.test(t);
+
+function findPlaces(query) {
+    const words = tokens(query).filter(w => !stopWords.has(w));
+    if (!words.length) return [];
+    const scored = places.map((p, i) => {
+        const text = tokens([aliases[i], p.name, p.location, govWords[p.governorate] || "",
+            p.category.map(c => catWords[c] || "").join(" ")].join(" ")).join(" ");
+        return { p, score: words.filter(w => text.split(" ").includes(w) || (w.length > 3 && text.includes(w))).length };
+    }).filter(x => x.score > 0);
+    const best = Math.max(0, ...scored.map(x => x.score));
+    return scored.filter(x => x.score === best).map(x => x.p);
+}
+
+searchMap = function () {
+    const text = document.querySelector(".map-search input")?.value || "";
+    const message = document.querySelector(".map-search-message");
+    const found = findPlaces(text);
+    if (!found.length) {
+        if (message) message.textContent = isArabicText(text) ? "لم أجد هذا المكان. جرّب اسمًا آخر." : "Place not found. Try another name.";
+        return;
+    }
+    if (!egyptMapInstance) return;
+    if (found.length === 1) {
+        egyptMapInstance.setView(found[0].coords, 11);
+        mapPlaceMarkers[found[0].name]?.openPopup();
+        if (message) message.textContent = "";
+    } else {
+        egyptMapInstance.fitBounds(found.map(p => p.coords), { padding: [40, 40], maxZoom: 9 });
+        if (message) message.textContent = found.slice(0, 8).map(p => p.name).join(AR ? "، " : ", ");
+    }
+};
+const mapOptions = document.getElementById("mapSearchOptions");
+if (mapOptions) mapOptions.innerHTML = places.map(p => `<option value="${p.name}"></option>`).join("");
+
+/* --- Guide chat --- */
+// To turn on the AI guide, paste the address of your Worker (see worker.js) between the quotes.
+const CHAT_ENDPOINT = "";
+
+const CT = AR ? {
+    title: "المرشد السياحي", hello: "أهلًا! اسألني عن أي مكان: تاريخه، وسعر تذكرته، ومتى بُني.", ph: "اكتب سؤالك...", send: "إرسال",
+    chips: ["احكي لي عن الكرنك", "بكام تذكرة الأهرامات؟", "أماكن على البحر الأحمر"], wait: "...", open: "اسأل المرشد"
+} : {
+    title: "Tour Guide", hello: "Hi! Ask me about any place: its history, ticket price or when it was built.", ph: "Type your question...", send: "Send",
+    chips: ["Tell me about Karnak", "How much is the Pyramids ticket?", "Places on the Red Sea"], wait: "...", open: "Ask the guide"
+};
+document.body.insertAdjacentHTML("beforeend", `
+<button type="button" id="chatToggle" aria-label="${CT.open}">💬 <span>${CT.open}</span></button>
+<div id="chatBox" hidden>
+    <div class="chat-head"><span class="avatar">🧭</span><div><b>${CT.title}</b><small>${AR ? "متصل الآن" : "Online"}</small></div><button type="button" id="chatClose" aria-label="Close">&times;</button></div>
+    <div id="chatLog"></div>
+    <div class="chat-chips">${CT.chips.map(c => `<button type="button">${c}</button>`).join("")}</div>
+    <div class="chat-input"><input id="chatText" type="text" dir="auto" placeholder="${CT.ph}"><button type="button" id="chatSend">${CT.send}</button></div>
+</div>`);
+const chatHistory = [];
+function chatAdd(role, text) {
+    const bubble = document.createElement("div");
+    bubble.className = "chat-msg " + role;
+    bubble.dir = "auto";
+    bubble.textContent = text;
+    $("chatLog").appendChild(bubble);
+    $("chatLog").scrollTop = $("chatLog").scrollHeight;
+    return bubble;
+}
+
+function localReply(q, found) {
+    const ar = isArabicText(q);
+    const L = ar ? {
+        none: "أقدر أجاوب عن الأماكن في هذا الموقع: تاريخها وتذاكرها وأهم مزاياها. جرّب: \"احكي لي عن الكرنك\" أو \"بكام تذكرة أبو سمبل؟\".",
+        many: n => `وجدت عدة أماكن: ${n}. اكتب اسم المكان الذي تريده.`, nodata: "ليس لدي هذه المعلومة (المواعيد والفنادق). راجع الموقع الرسمي: egymonuments.gov.eg",
+        noPrice: n => `ليس لدي سعر مؤكد لتذكرة ${n}. راجع الموقع الرسمي: egymonuments.gov.eg`, adult: "بالغ", student: "طالب", egp: "جنيه",
+        warn: "الأسعار تقريبية للأجانب وقد تتغير، راجع egymonuments.gov.eg", other: "ربما تقصد أيضًا: "
+    } : {
+        none: "I can answer about the places on this site: history, tickets and highlights. Try: \"Tell me about Karnak\" or \"How much is the Abu Simbel ticket?\".",
+        many: n => `I found several places: ${n}. Tell me which one you want.`, nodata: "I don't have that information (opening hours and hotels). Please check egymonuments.gov.eg",
+        noPrice: n => `I don't have a confirmed ticket price for ${n}. Please check egymonuments.gov.eg`, adult: "adult", student: "student", egp: "EGP",
+        warn: "Prices are estimates for foreigners and may change. Check egymonuments.gov.eg", other: "You may also mean: "
+    };
+    const n = normalize(q);
+    const has = list => list.some(w => n.includes(w));
+    if (!found.length) return L.none;
+    if (has(["hotel", "hours", "open", "close", "فندق", "فنادق", "مواعيد", "ساعات"])) return L.nodata;
+    if (found.length > 3) return L.many(found.slice(0, 8).map(p => p.name).join(ar ? "، " : ", "));
+    const p = found[0];
+    const d = placeDetails[p.imageQuery]?.[AR ? "ar" : "en"];
+    const extra = found.length > 1 ? `\n\n${L.other}${found.slice(1).map(x => x.name).join(ar ? "، " : ", ")}` : "";
+    let text;
+    if (has(["ticket", "price", "cost", "fee", "تذكر", "سعر", "بكام", "تكلف"])) {
+        const t = ticketPrices[p.imageQuery];
+        const fmt = v => v.toLocaleString("en-US") + " " + L.egp;
+        text = t ? `${p.name}: ${L.adult} ${fmt(t[0])}, ${L.student} ${fmt(t[1])}.${t[ar ? 3 : 2] ? " " + t[ar ? 3 : 2] : ""}\n${L.warn}` : L.noPrice(p.name);
+    } else if (has(["when", "built", "year", "date", "متي", "بني", "تاريخ بناء", "سنه"]) && d?.when) text = `${p.name}: ${d.when}`;
+    else if (has(["called", "named", "why", "اسم", "سمي", "تسميه"]) && d?.name) text = `${p.name}: ${d.name}`;
+    else if (has(["special", "unique", "different", "مميز", "يميز", "فرق"]) && d?.unique) text = `${p.name}: ${d.unique}`;
+    else text = `${p.name}: ${p.description}\n${d?.story || p.story}\n• ${(d?.features || p.facts).join("\n• ")}`;
+    return text + extra;
+}
+
+async function chatAnswer(q) {
+    const found = findPlaces(q);
+    if (CHAT_ENDPOINT) {
+        try {
+            const context = (found.length ? found.slice(0, 3) : places.slice(0, 0)).map(p => {
+                const d = placeDetails[p.imageQuery]?.[AR ? "ar" : "en"], t = ticketPrices[p.imageQuery];
+                return JSON.stringify({ name: p.name, where: p.location, about: p.description, story: p.story, facts: p.facts, details: d, adultTicketEGP: t?.[0], studentTicketEGP: t?.[1] });
+            }).join("\n") + "\nAll places: " + places.map(p => p.name).join("; ");
+            const response = await fetch(CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ messages: chatHistory.slice(-8), context }) });
+            const data = await response.json();
+            if (data.reply) return data.reply;
+        } catch (error) { console.error("Guide error:", error); }
+    }
+    return localReply(q, found);
+}
+
+async function chatSend(text) {
+    text = text.trim();
+    if (!text) return;
+    $("chatText").value = "";
+    chatAdd("user", text);
+    chatHistory.push({ role: "user", content: text });
+    const wait = chatAdd("bot", "");
+    wait.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
+    const reply = await chatAnswer(text);
+    await typeOut(wait, reply);
+    chatHistory.push({ role: "assistant", content: reply });
+}
+chatAdd("bot", CT.hello);
+$("chatToggle").addEventListener("click", () => { $("chatBox").hidden = false; $("chatToggle").hidden = true; $("chatText").focus(); });
+$("chatClose").addEventListener("click", () => { $("chatBox").hidden = true; $("chatToggle").hidden = false; });
+$("chatSend").addEventListener("click", () => chatSend($("chatText").value));
+$("chatText").addEventListener("keydown", e => { if (e.key === "Enter") chatSend($("chatText").value); });
+document.querySelector(".chat-chips").addEventListener("click", e => { if (e.target.tagName === "BUTTON") chatSend(e.target.textContent); });
+
+/* ===== Final polish: badges, hero numbers, scroll animation ===== */
+const badgeNames = AR ? { history: "تاريخ", culture: "ثقافة", nature: "طبيعة", beach: "شاطئ", adventure: "مغامرة" }
+                      : { history: "History", culture: "Culture", nature: "Nature", beach: "Beach", adventure: "Adventure" };
+const cardWithBadge = cardHTML;
+cardHTML = (p, cardClass, extra = "") => cardWithBadge(p, cardClass, extra)
+    .replace(/(<article class="[^"]*">)/, `$1<span class="badge">${badgeNames[p.category[0]] || ""}</span>`);
+displayPlaces();
+
+const heroStats = document.getElementById("heroStats");
+if (heroStats) heroStats.innerHTML = [
+    [places.length, AR ? "وجهة سياحية" : "Destinations"],
+    [new Set(places.map(p => p.governorate)).size, AR ? "محافظة" : "Governorates"],
+    ["2", AR ? "لغتان" : "Languages"]
+].map(([n, label]) => `<div><b>${n}</b><span>${label}</span></div>`).join("");
+
+if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(items => items.forEach(i => { if (i.isIntersecting) { i.target.classList.add("in"); seen.unobserve(i.target); } }), { threshold: 0.08 });
+    document.querySelectorAll(".section-box").forEach(el => { el.classList.add("reveal"); seen.observe(el); });
+}
+
+/* ===== Design extras and chat feel ===== */
+const richText = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+async function typeOut(el, text) {
+    const words = text.split(/(\s+)/);
+    if (words.length < 260) {
+        let out = "";
+        for (const w of words) {
+            out += w;
+            el.textContent = out;
+            $("chatLog").scrollTop = $("chatLog").scrollHeight;
+            await new Promise(done => setTimeout(done, 16));
+        }
+    }
+    el.innerHTML = richText(text);
+    $("chatLog").scrollTop = $("chatLog").scrollHeight;
+}
+document.querySelector(".hero-content")?.insertAdjacentHTML("beforeend", `<div class="hero-badges">
+    <span>${places.length} ${AR ? "مكانًا" : "places"}</span><span>${AR ? "عربي وإنجليزي" : "Arabic & English"}</span>
+    <span>${AR ? "مرشد سياحي" : "Tour guide"}</span><span>${AR ? "خريطة تفاعلية" : "Interactive map"}</span></div>`);
+if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(items => items.forEach(item => {
+        if (item.isIntersecting) { item.target.classList.add("in"); reveal.unobserve(item.target); }
+    }), { threshold: 0.06 });
+    document.querySelectorAll(".section-box").forEach(el => { el.classList.add("reveal"); reveal.observe(el); });
+    setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 5000);
+}
