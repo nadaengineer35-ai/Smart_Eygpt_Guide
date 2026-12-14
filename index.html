@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1b28">
+<meta name="theme-color" content="#091724">
+<meta name="description" content="Discover Egypt’s remarkable destinations, explore the map and plan your Egyptian adventure with Smart Egypt Guide.">
 <title>Smart Egypt Guide</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header"><nav class="navbar"><a href="#home" class="logo">𓂀 EGYPT</a><div class="nav-links"><a href="#places">Explore</a><a href="#interactive-map">Map</a><a href="#planner">Trip Planner</a><a href="#recommendations">Recommendations</a><a href="#about">About</a></div></nav></header>
+<header class="site-header"><nav class="navbar" aria-label="Main navigation"><a href="#home" class="logo">𓂀 EGYPT</a><button type="button" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="nav-links" id="primaryNav"><a href="#places">Explore</a><a href="#interactive-map">Map</a><a href="#planner">Trip Planner</a><a href="#recommendations">Recommendations</a><a href="#about">About</a></div></nav></header>
 <main>
 <section class="hero" id="home"><div class="hero-content">
 <span class="eyebrow">𓋹 EGYPT 𓋹</span>
@@ -46,5 +47,27 @@
 <div id="placeDetailsModal" class="details-modal" aria-hidden="true"><div class="details-modal-content"><button type="button" class="close-modal" aria-label="Close">&times;</button><div id="detailsContent"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="script.js"></script>
+<script>
+/* Mobile navigation: keeps the existing dynamically-added links and language control. */
+(function () {
+  const toggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("primaryNav");
+  if (!toggle || !nav) return;
+  toggle.addEventListener("click", function () {
+    const opened = nav.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(opened));
+    toggle.textContent = opened ? "×" : "☰";
+    toggle.setAttribute("aria-label", opened ? "Close navigation" : "Open navigation");
+  });
+  nav.addEventListener("click", function (event) {
+    if (event.target.closest("a")) {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+      toggle.setAttribute("aria-label", "Open navigation");
+    }
+  });
+})();
+</script>
 </body>
 </html>
