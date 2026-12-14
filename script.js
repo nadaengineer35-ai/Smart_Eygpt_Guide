@@ -1113,3 +1113,13 @@ if ("IntersectionObserver" in window) {
     document.querySelectorAll(".section-box").forEach(el => { el.classList.add("reveal"); reveal.observe(el); });
     setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 5000);
 }
+
+/* The main search box also understands Arabic and English */
+const plainFilter = getFilteredPlaces;
+getFilteredPlaces = function () {
+    const text = ($("searchInput")?.value || "").trim();
+    if (!text) return plainFilter();
+    const governorate = $("governorateFilter")?.value || "all";
+    return findPlaces(text).filter(p => governorate === "all" || p.governorate === governorate);
+};
+displayPlaces();
