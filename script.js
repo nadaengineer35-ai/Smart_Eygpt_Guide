@@ -982,7 +982,7 @@ const CT = AR ? {
 document.body.insertAdjacentHTML("beforeend", `
 <button type="button" id="chatToggle" aria-label="${CT.open}">💬 <span>${CT.open}</span></button>
 <div id="chatBox" hidden>
-    <div class="chat-head"><span class="avatar">🧭</span><div><b>${CT.title}</b><small>${AR ? "متصل الآن" : "Online"}</small></div><button type="button" id="chatClose" aria-label="Close">&times;</button></div>
+    <div class="chat-head"><span class="avatar">🧭</span><div><b>${CT.title}</b><small>${AR ? "دليل معلومات محلي" : "Local information guide"}</small></div><button type="button" id="chatClose" aria-label="Close">&times;</button></div>
     <div id="chatLog"></div>
     <div class="chat-chips">${CT.chips.map(c => `<button type="button">${c}</button>`).join("")}</div>
     <div class="chat-input"><input id="chatText" type="text" dir="auto" placeholder="${CT.ph}"><button type="button" id="chatSend">${CT.send}</button></div>
