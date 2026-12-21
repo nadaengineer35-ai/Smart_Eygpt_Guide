@@ -538,3 +538,31 @@ html[dir="rtl"] .trip-day { border-right:3px solid var(--gold); }
 #placeDetailsModal[aria-hidden="false"]{pointer-events:auto}
 .map-popup button{cursor:pointer}
 @media(max-width:600px){.hero-actions a{width:100%}.hero-stats>span{font-size:12px}.map-search button{width:100%}}
+
+/* Clean light travel theme */
+:root{color-scheme:light;--bg:#f6f7f9;--ink:#1d2733;--muted:#5b6775;--gold:#0b6e75;--gold-bright:#0b6e75;--gold-dim:#0b6e75;--line:#e1e5ea;--danger:#b3261e}
+body{background:#f6f7f9;color:var(--ink)}
+.site-header,.site-footer{background:#fff;border-color:var(--line)}
+.nav-links a{color:var(--ink)}
+.section-box{background:none;border:0;box-shadow:none;overflow:visible}
+.section-heading h2{color:var(--ink)}
+.section-heading h2::after{background:#0b6e75}
+.place-card,.recommendation-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(20,35,55,.07)}
+.place-card:hover{border-color:#0b6e75;box-shadow:0 12px 28px rgba(20,35,55,.14)}
+.place-info h3{color:var(--ink)}
+.place-info p,.details-modal-content p,.details-modal-content li{color:var(--muted)}
+input,select,.ticket-row,.trip-day{background:#fff;color:var(--ink);border-color:#ccd3da}
+select option{background:#fff;color:var(--ink)}
+.planner-form,.recommendation-form{background:#fff;padding:22px;border-radius:16px;border:1px solid var(--line)}
+.details-modal-content{background:#fff}
+.gold-button,.explore-btn,.map-search button,.map-popup button{background:#0b6e75;border-color:#0b6e75;color:#fff;border-radius:8px;box-shadow:none}
+.details-btn{border-color:#0b6e75;border-radius:8px}
+.details-btn:hover,.close-modal{background:#0b6e75;color:#fff}
+.hero{color:#fff}
+.hero p,.hero .eyebrow,.hero .ghost-btn,.hero-stats>*{color:#fff}
+.hero h1{color:#fff}
+.lang-btn{background:none;color:#0b6e75;border:1px solid #0b6e75;border-radius:8px;padding:6px 14px;cursor:pointer}
+html[dir="rtl"] .hero{text-align:right;background-position:center}
+html[dir="rtl"] .hero h1{letter-spacing:0}
+@media(max-width:850px){html[dir="rtl"] .hero{text-align:center}}
+.hero{background:linear-gradient(rgba(5,15,24,.45),rgba(5,15,24,.6)),url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85") center/cover}
