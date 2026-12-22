@@ -566,3 +566,6 @@ html[dir="rtl"] .hero{text-align:right;background-position:center}
 html[dir="rtl"] .hero h1{letter-spacing:0}
 @media(max-width:850px){html[dir="rtl"] .hero{text-align:center}}
 .hero{background:linear-gradient(rgba(5,15,24,.45),rgba(5,15,24,.6)),url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85") center/cover}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px}

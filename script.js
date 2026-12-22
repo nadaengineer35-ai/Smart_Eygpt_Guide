@@ -18,7 +18,7 @@
     {id:"bibliotheca",name:"Bibliotheca Alexandrina",governorate:"Alexandria",category:"culture",lat:31.2089,lng:29.9092,tag:"Culture & learning",photo:"",wiki:"Bibliotheca Alexandrina",short:"Discover a major cultural centre on Alexandria’s waterfront.",description:"The Bibliotheca Alexandrina is a modern library and cultural complex inspired by the legacy of the ancient Library of Alexandria. Visitor access to exhibitions and facilities may vary.",highlights:["Main reading room","Museums and exhibitions","Waterfront architecture"],bestFor:["culture","architecture"]},
     {id:"kom-el-dikka",name:"Kom El-Dikka",governorate:"Alexandria",category:"history",lat:31.1986,lng:29.918,tag:"Roman remains",photo:"",wiki:"Kom El Deka",short:"Explore archaeological remains from Alexandria’s Greco-Roman period.",description:"Kom El-Dikka is an archaeological area in central Alexandria known for remains including a Roman theatre and other structures. Site access and interpretation may change.",highlights:["Roman theatre","Archaeological remains","Historic city centre"],bestFor:["history","architecture"]},
     {id:"siwa",name:"Siwa Oasis",governorate:"Matrouh",category:"culture",lat:29.2032,lng:25.5195,tag:"Desert oasis",photo:"",wiki:"Siwa Oasis",short:"Experience oasis landscapes and distinctive local heritage.",description:"Siwa Oasis lies in Egypt’s Western Desert and is known for its palm groves, salt lakes, traditional architecture and Amazigh cultural heritage. Respect local customs and seek local guidance.",highlights:["Shali historic settlement","Salt lakes","Oasis landscapes"],bestFor:["culture","nature"]},
-    {id:"cleopatra-bath",name:"Cleopatra’s Spring",governorate:"Matrouh",category:"culture",lat:29.2037,lng:25.5282,tag:"Natural spring",photo:"",wiki:"",short:"Visit a well-known spring near Siwa town.",description:"Cleopatra’s Spring is a natural spring in the Siwa Oasis area. Facilities and water conditions can vary; follow local guidance and posted safety advice.",highlights:["Natural spring","Near Siwa town","Oasis setting"],bestFor:["nature","culture"]},
+    {id:"cleopatra-bath",name:"Cleopatra’s Spring",governorate:"Matrouh",category:"culture",lat:29.2037,lng:25.5282,tag:"Natural spring",photo:"",wiki:"Siwa Oasis",match:"cleopatra",short:"Visit a well-known spring near Siwa town.",description:"Cleopatra’s Spring is a natural spring in the Siwa Oasis area. Facilities and water conditions can vary; follow local guidance and posted safety advice.",highlights:["Natural spring","Near Siwa town","Oasis setting"],bestFor:["nature","culture"]},
     {id:"marsamatrouh",name:"Marsa Matrouh Coast",governorate:"Matrouh",category:"culture",lat:31.3543,lng:27.2373,tag:"Mediterranean coast",photo:"",wiki:"Mersa Matruh",short:"Discover Mediterranean beaches and coastal scenery.",description:"Marsa Matrouh is known for its Mediterranean shoreline and beaches. Seasonal conditions, access and services vary; check local updates before travel.",highlights:["Mediterranean coastline","Coastal viewpoints","Seasonal beach activities"],bestFor:["nature","relaxation"]}
   ];
   const $ = (s, root=document) => root.querySelector(s);
@@ -32,14 +32,18 @@
   const cache = {};
   const summary = t => cache[t] ||= fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t))
     .then(r => r.ok ? r.json() : null).catch(() => null);
+  const gal = p => cache["g:" + p.id] ||= fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/" + encodeURIComponent(p.wiki))
+    .then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))
+    .then(j => (j.items || []).filter(i => i.type === "image" && /\.jpe?g$/i.test(i.title || "") && i.srcset?.length && (!p.match || (i.title || "").toLowerCase().includes(p.match)))
+      .map(i => ({ title: i.title, src: "https:" + i.srcset[0].src.replace(/\/\d+px-/, "/800px-") })));
   const missing = img => { img.outerHTML = '<div class="image-unavailable">Image currently unavailable</div>'; };
   function loadPhotos() {
     $$("img[data-id]").forEach(async img => {
       const p = destinations.find(x => x.id === img.dataset.id); img.removeAttribute("data-id");
       img.onerror = () => missing(img);
       if (p.photo) { img.src = p.photo; return; }
-      const thumb = p.wiki && (await summary(p.wiki))?.thumbnail?.source;
-      if (!thumb) return missing(img);
+      const thumb = p.wiki && !p.match && (await summary(p.wiki))?.thumbnail?.source;
+      if (!thumb) { const g = p.wiki ? (await gal(p))[0] : null; if (!g) return missing(img); img.src = g.src; return; }
       img.onerror = () => { img.onerror = () => missing(img); img.src = thumb; };
       img.src = thumb.replace(/\/\d+px-/, "/960px-");
     });
@@ -60,14 +64,28 @@
     container.innerHTML = list.length ? list.map(card).join("") : `<p class="empty-state">No destinations match your search. Try another name or governorate.</p>`;
     loadPhotos();
   }
+  async function enrich(p) {
+    const box = $("#moreInfo"); if (!box) return;
+    const ar = document.documentElement.lang === "ar", lang = ar ? "ar" : "en";
+    const q = ar ? (window.AR?.[p.name] || p.name) : (p.search || p.wiki || p.name);
+    const [info, photos] = await Promise.all([
+      fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exchars=1500&gsrsearch=${encodeURIComponent(q)}`)
+        .then(r => r.json()).then(j => Object.values(j.query?.pages || {})[0]).catch(() => null),
+      p.wiki ? gal(p) : []
+    ]);
+    if (!$("#moreInfo")) return;
+    box.innerHTML = (info?.extract ? `<h3>${ar ? "نبذة تفصيلية" : "About this place"}</h3><p>${esc(info.extract)}</p><p class="price-note"><a href="https://${lang}.wikipedia.org/?curid=${info.pageid}" target="_blank" rel="noopener">${ar ? "المصدر: ويكيبيديا" : "Source: Wikipedia"}</a></p>` : "")
+      + (photos.length ? `<h3>${ar ? "معرض الصور" : "Photo gallery"}</h3><div class="gallery">${photos.slice(0, 8).map(g => `<img loading="lazy" src="${esc(g.src)}" alt="${esc(p.name)}" onerror="this.remove()">`).join("")}</div><p class="price-note">${ar ? "الصور من ويكيميديا كومنز، ولكل صورة صاحبها." : "Photos from Wikimedia Commons; each has its own author and licence."}</p>` : "");
+  }
+
   function openDetails(id) {
     const p = destinations.find(x => x.id === id); if (!p) return;
     $("#detailsContent").innerHTML = `<span class="eyebrow">${esc(p.governorate)} · ${esc(p.tag)}</span>
       <h2>${esc(p.name)}</h2><img class="details-main-image" data-id="${esc(p.id)}" alt="${esc(p.name)}">${!p.photo && p.wiki ? `<p class="price-note"><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki)}" target="_blank" rel="noopener">Photo source and credit: Wikipedia</a></p>` : ""}
       <p>${esc(p.description)}</p><h3>Highlights</h3><ul>${p.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="price-note">Visitor information, access, fees and opening hours can change. Confirm details with official sources before travelling.</p>
+      <div id="moreInfo"></div><p class="price-note">Visitor information, access, fees and opening hours can change. Confirm details with official sources before travelling.</p>
       <a class="ghost-btn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener">View directions</a>`;
-    loadPhotos(); modal.style.display = "block"; modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+    loadPhotos(); enrich(p); modal.style.display = "block"; modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
     $(".close-modal",modal)?.focus();
   }
   function closeDetails() { modal.style.display="none"; modal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
