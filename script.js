@@ -16,10 +16,34 @@
     {id:"unfinished-obelisk",name:"Unfinished Obelisk",governorate:"Aswan",category:"history",lat:24.0775,lng:32.8973,tag:"Ancient quarry",photo:"",wiki:"Unfinished obelisk",short:"Understand ancient stone-working at a granite quarry.",description:"This unfinished monument remains in its quarry and offers insight into ancient Egyptian stone extraction and obelisk production.",highlights:["Ancient granite quarry","Tool marks","Obelisk engineering"],bestFor:["history","architecture"]},
     {id:"qaitbay",name:"Citadel of Qaitbay",governorate:"Alexandria",category:"history",lat:31.2139,lng:29.8856,tag:"Mediterranean fortress",photo:"",wiki:"Citadel of Qaitbay",short:"Visit a coastal fortress overlooking Alexandria’s Eastern Harbour.",description:"The Citadel of Qaitbay was built in the 15th century on the Eastern Harbour, near the site traditionally associated with the ancient Lighthouse of Alexandria.",highlights:["15th-century fortress","Eastern Harbour views","Mamluk history"],bestFor:["history","photography"]},
     {id:"bibliotheca",name:"Bibliotheca Alexandrina",governorate:"Alexandria",category:"culture",lat:31.2089,lng:29.9092,tag:"Culture & learning",photo:"",wiki:"Bibliotheca Alexandrina",short:"Discover a major cultural centre on Alexandria’s waterfront.",description:"The Bibliotheca Alexandrina is a modern library and cultural complex inspired by the legacy of the ancient Library of Alexandria. Visitor access to exhibitions and facilities may vary.",highlights:["Main reading room","Museums and exhibitions","Waterfront architecture"],bestFor:["culture","architecture"]},
-    {id:"kom-el-dikka",name:"Kom El-Dikka",governorate:"Alexandria",category:"history",lat:31.1986,lng:29.918,tag:"Roman remains",photo:"",wiki:"Kom El Deka",short:"Explore archaeological remains from Alexandria’s Greco-Roman period.",description:"Kom El-Dikka is an archaeological area in central Alexandria known for remains including a Roman theatre and other structures. Site access and interpretation may change.",highlights:["Roman theatre","Archaeological remains","Historic city centre"],bestFor:["history","architecture"]},
+    {id:"kom-el-dikka",name:"Kom El-Dikka",governorate:"Alexandria",category:"history",lat:31.1986,lng:29.918,tag:"Roman remains",photo:"",wiki:"Kom El Deka",search:"Kom El Dikka Alexandria",short:"Explore archaeological remains from Alexandria’s Greco-Roman period.",description:"Kom El-Dikka is an archaeological area in central Alexandria known for remains including a Roman theatre and other structures. Site access and interpretation may change.",highlights:["Roman theatre","Archaeological remains","Historic city centre"],bestFor:["history","architecture"]},
     {id:"siwa",name:"Siwa Oasis",governorate:"Matrouh",category:"culture",lat:29.2032,lng:25.5195,tag:"Desert oasis",photo:"",wiki:"Siwa Oasis",short:"Experience oasis landscapes and distinctive local heritage.",description:"Siwa Oasis lies in Egypt’s Western Desert and is known for its palm groves, salt lakes, traditional architecture and Amazigh cultural heritage. Respect local customs and seek local guidance.",highlights:["Shali historic settlement","Salt lakes","Oasis landscapes"],bestFor:["culture","nature"]},
-    {id:"cleopatra-bath",name:"Cleopatra’s Spring",governorate:"Matrouh",category:"culture",lat:29.2037,lng:25.5282,tag:"Natural spring",photo:"",wiki:"Siwa Oasis",match:"cleopatra",short:"Visit a well-known spring near Siwa town.",description:"Cleopatra’s Spring is a natural spring in the Siwa Oasis area. Facilities and water conditions can vary; follow local guidance and posted safety advice.",highlights:["Natural spring","Near Siwa town","Oasis setting"],bestFor:["nature","culture"]},
-    {id:"marsamatrouh",name:"Marsa Matrouh Coast",governorate:"Matrouh",category:"culture",lat:31.3543,lng:27.2373,tag:"Mediterranean coast",photo:"",wiki:"Mersa Matruh",short:"Discover Mediterranean beaches and coastal scenery.",description:"Marsa Matrouh is known for its Mediterranean shoreline and beaches. Seasonal conditions, access and services vary; check local updates before travel.",highlights:["Mediterranean coastline","Coastal viewpoints","Seasonal beach activities"],bestFor:["nature","relaxation"]}
+    {id:"cleopatra-bath",name:"Cleopatra’s Spring",governorate:"Matrouh",category:"culture",lat:29.2037,lng:25.5282,tag:"Natural spring",photo:"",wiki:"",search:"Cleopatra Spring Siwa",short:"Visit a well-known spring near Siwa town.",description:"Cleopatra’s Spring is a natural spring in the Siwa Oasis area. Facilities and water conditions can vary; follow local guidance and posted safety advice.",highlights:["Natural spring","Near Siwa town","Oasis setting"],bestFor:["nature","culture"]},
+    {id:"marsamatrouh",name:"Marsa Matrouh Coast",governorate:"Matrouh",category:"culture",lat:31.3543,lng:27.2373,tag:"Mediterranean coast",photo:"",wiki:"Mersa Matruh",short:"Discover Mediterranean beaches and coastal scenery.",description:"Marsa Matrouh is known for its Mediterranean shoreline and beaches. Seasonal conditions, access and services vary; check local updates before travel.",highlights:["Mediterranean coastline","Coastal viewpoints","Seasonal beach activities"],bestFor:["nature","relaxation"]},
+    {id:"egyptian-museum",name:"Egyptian Museum",governorate:"Cairo",category:"history",lat:30.0478,lng:31.2336,tag:"Antiquities museum",photo:"",wiki:"Egyptian Museum",short:"See a vast collection of pharaonic artefacts in downtown Cairo.",description:"See a vast collection of pharaonic artefacts in downtown Cairo.",highlights:[]},
+    {id:"khan-el-khalili",name:"Khan el-Khalili",governorate:"Cairo",category:"culture",lat:30.0478,lng:31.2625,tag:"Historic bazaar",photo:"",wiki:"Khan el-Khalili",short:"Wander through a famous old bazaar of crafts, spices and cafés.",description:"Wander through a famous old bazaar of crafts, spices and cafés.",highlights:[]},
+    {id:"cairo-citadel",name:"Saladin Citadel of Cairo",governorate:"Cairo",category:"history",lat:30.0287,lng:31.2602,tag:"Medieval fortress",photo:"",wiki:"Saladin Citadel of Cairo",short:"Visit a medieval fortress with mosques and city views.",description:"Visit a medieval fortress with mosques and city views.",highlights:[]},
+    {id:"al-azhar",name:"Al-Azhar Mosque",governorate:"Cairo",category:"history",lat:30.0456,lng:31.2623,tag:"Historic mosque",photo:"",wiki:"Al-Azhar Mosque",short:"Discover one of Cairo’s oldest mosques and a centre of learning.",description:"Discover one of Cairo’s oldest mosques and a centre of learning.",highlights:[]},
+    {id:"hanging-church",name:"Hanging Church",governorate:"Cairo",category:"history",lat:30.0059,lng:31.2306,tag:"Coptic Cairo",photo:"",wiki:"Hanging Church",short:"Explore a historic church in the heart of Coptic Cairo.",description:"Explore a historic church in the heart of Coptic Cairo.",highlights:[]},
+    {id:"cairo-tower",name:"Cairo Tower",governorate:"Cairo",category:"culture",lat:30.0459,lng:31.2243,tag:"City viewpoint",photo:"",wiki:"Cairo Tower",short:"Enjoy wide views of Cairo and the Nile from a landmark tower.",description:"Enjoy wide views of Cairo and the Nile from a landmark tower.",highlights:[]},
+    {id:"ibn-tulun",name:"Mosque of Ibn Tulun",governorate:"Cairo",category:"history",lat:30.0287,lng:31.2497,tag:"Historic mosque",photo:"",wiki:"Mosque of Ibn Tulun",short:"See one of Cairo’s largest and oldest mosques, known for its wide courtyard.",description:"See one of Cairo’s largest and oldest mosques, known for its wide courtyard.",highlights:[]},
+    {id:"hatshepsut",name:"Temple of Hatshepsut",governorate:"Luxor",category:"history",lat:25.7384,lng:32.6065,tag:"Terraced temple",photo:"",wiki:"Mortuary Temple of Hatshepsut",short:"Admire a terraced temple set against the cliffs of Deir el-Bahari.",description:"Admire a terraced temple set against the cliffs of Deir el-Bahari.",highlights:[]},
+    {id:"memnon",name:"Colossi of Memnon",governorate:"Luxor",category:"history",lat:25.7208,lng:32.6103,tag:"Giant statues",photo:"",wiki:"Colossi of Memnon",short:"Stop at two giant statues of Amenhotep III on Luxor’s west bank.",description:"Stop at two giant statues of Amenhotep III on Luxor’s west bank.",highlights:[]},
+    {id:"edfu",name:"Edfu Temple",governorate:"Aswan",category:"history",lat:24.9780,lng:32.8733,tag:"Ptolemaic temple",photo:"",wiki:"Temple of Edfu",short:"Visit one of Egypt’s best-preserved temples, dedicated to Horus.",description:"Visit one of Egypt’s best-preserved temples, dedicated to Horus.",highlights:[]},
+    {id:"kom-ombo",name:"Kom Ombo Temple",governorate:"Aswan",category:"history",lat:24.4523,lng:32.9283,tag:"Riverside temple",photo:"",wiki:"Kom Ombo",short:"See a double temple beside the Nile.",description:"See a double temple beside the Nile.",highlights:[]},
+    {id:"high-dam",name:"Aswan High Dam",governorate:"Aswan",category:"culture",lat:23.9708,lng:32.8775,tag:"Engineering landmark",photo:"",wiki:"Aswan High Dam",short:"Learn about the dam that created Lake Nasser.",description:"Learn about the dam that created Lake Nasser.",highlights:[]},
+    {id:"montaza",name:"Montaza Palace",governorate:"Alexandria",category:"culture",lat:31.2884,lng:30.0164,tag:"Royal gardens",photo:"",wiki:"Montaza Palace",short:"Stroll through palace gardens by the Mediterranean.",description:"Stroll through palace gardens by the Mediterranean.",highlights:[]},
+    {id:"pompey",name:"Pompey’s Pillar",governorate:"Alexandria",category:"history",lat:31.1824,lng:29.8963,tag:"Roman monument",photo:"",wiki:"Pompey's Pillar",short:"See a tall Roman-era column in Alexandria.",description:"See a tall Roman-era column in Alexandria.",highlights:[]},
+    {id:"ras-mohammed",name:"Ras Mohammed National Park",governorate:"South Sinai",category:"nature",lat:27.7333,lng:34.2500,tag:"Marine park",photo:"",wiki:"Ras Muhammad",short:"Snorkel and dive in a protected marine park at Sinai’s southern tip.",description:"Snorkel and dive in a protected marine park at Sinai’s southern tip.",highlights:[]},
+    {id:"naama",name:"Naama Bay",governorate:"South Sinai",category:"nature",lat:27.9158,lng:34.3300,tag:"Resort bay",photo:"",wiki:"Naama Bay",short:"Relax at a lively Red Sea bay with beaches, cafés and diving trips.",description:"Relax at a lively Red Sea bay with beaches, cafés and diving trips.",highlights:[]},
+    {id:"blue-hole",name:"Blue Hole, Dahab",governorate:"South Sinai",category:"nature",lat:28.5722,lng:34.5372,tag:"Diving site",photo:"",wiki:"Blue Hole (Red Sea)",short:"Visit a famous diving and snorkelling site near Dahab.",description:"Visit a famous diving and snorkelling site near Dahab.",highlights:[]},
+    {id:"st-catherine",name:"Saint Catherine’s Monastery",governorate:"South Sinai",category:"history",lat:28.5560,lng:33.9757,tag:"UNESCO heritage",photo:"",wiki:"Saint Catherine's Monastery",short:"See a historic monastery at the foot of Mount Sinai.",description:"See a historic monastery at the foot of Mount Sinai.",highlights:[]},
+    {id:"mount-sinai",name:"Mount Sinai",governorate:"South Sinai",category:"nature",lat:28.5395,lng:33.9750,tag:"Sunrise hike",photo:"",wiki:"Mount Sinai",short:"Hike for sunrise views over the Sinai mountains.",description:"Hike for sunrise views over the Sinai mountains.",highlights:[]},
+    {id:"hurghada",name:"Hurghada",governorate:"Red Sea",category:"nature",lat:27.2579,lng:33.8116,tag:"Red Sea resort",photo:"",wiki:"Hurghada",short:"Enjoy beaches, diving and boat trips on the Red Sea.",description:"Enjoy beaches, diving and boat trips on the Red Sea.",highlights:[]},
+    {id:"marsa-alam",name:"Marsa Alam",governorate:"Red Sea",category:"nature",lat:25.0676,lng:34.8789,tag:"Coral reefs",photo:"",wiki:"Marsa Alam",short:"Dive and snorkel among reefs on Egypt’s southern Red Sea coast.",description:"Dive and snorkel among reefs on Egypt’s southern Red Sea coast.",highlights:[]},
+    {id:"wadi-rayan",name:"Wadi El Rayan",governorate:"Faiyum",category:"nature",lat:29.1900,lng:30.3900,tag:"Lakes & waterfalls",photo:"",wiki:"Wadi El Rayan",short:"Visit desert lakes, dunes and a waterfall near Fayoum.",description:"Visit desert lakes, dunes and a waterfall near Fayoum.",highlights:[]},
+    {id:"wadi-hitan",name:"Wadi Al-Hitan",governorate:"Faiyum",category:"nature",lat:29.2736,lng:30.0356,tag:"Whale Valley",photo:"",wiki:"Wadi El Hitan",short:"See ancient whale fossils in a UNESCO World Heritage desert site.",description:"See ancient whale fossils in a UNESCO World Heritage desert site.",highlights:[]},
+    {id:"white-desert",name:"White Desert",governorate:"New Valley",category:"nature",lat:27.3000,lng:28.1667,tag:"Desert landscape",photo:"",wiki:"White Desert National Park",short:"Camp among chalk rock formations in the Western Desert.",description:"Camp among chalk rock formations in the Western Desert.",highlights:[]}
   ];
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
@@ -32,10 +56,18 @@
   const cache = {};
   const summary = t => cache[t] ||= fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(t))
     .then(r => r.ok ? r.json() : null).catch(() => null);
-  const gal = p => cache["g:" + p.id] ||= fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/" + encodeURIComponent(p.wiki))
+  const galWiki = p => cache["w:" + p.id] ||= fetch("https://en.wikipedia.org/api/rest_v1/page/media-list/" + encodeURIComponent(p.wiki))
     .then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))
     .then(j => (j.items || []).filter(i => i.type === "image" && /\.jpe?g$/i.test(i.title || "") && i.srcset?.length && (!p.match || (i.title || "").toLowerCase().includes(p.match)))
       .map(i => ({ title: i.title, src: "https:" + i.srcset[0].src.replace(/\/\d+px-/, "/800px-") })));
+  const gal = p => cache["g:" + p.id] ||= galWiki(p).then(async list => {
+    if (list.length >= 3) return list;
+    const q = encodeURIComponent((p.search || p.wiki || p.name) + " filetype:bitmap");
+    const j = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=${q}&prop=imageinfo&iiprop=url|mime&iiurlwidth=800`)
+      .then(r => r.json()).catch(() => null);
+    const more = Object.values(j?.query?.pages || {}).map(x => x.imageinfo?.[0]).filter(i => i?.mime === "image/jpeg").map(i => ({ title: i.url, src: i.thumburl || i.url }));
+    return [...list, ...more];
+  });
   const missing = img => { img.outerHTML = '<div class="image-unavailable">Image currently unavailable</div>'; };
   function loadPhotos() {
     $$("img[data-id]").forEach(async img => {
@@ -43,7 +75,7 @@
       img.onerror = () => missing(img);
       if (p.photo) { img.src = p.photo; return; }
       const thumb = p.wiki && !p.match && (await summary(p.wiki))?.thumbnail?.source;
-      if (!thumb) { const g = p.wiki ? (await gal(p))[0] : null; if (!g) return missing(img); img.src = g.src; return; }
+      if (!thumb) { const g = (await gal(p))[0]; if (!g) return missing(img); img.src = g.src; return; }
       img.onerror = () => { img.onerror = () => missing(img); img.src = thumb; };
       img.src = thumb.replace(/\/\d+px-/, "/960px-");
     });
@@ -53,7 +85,7 @@
     return `<article class="place-card">
       <img class="place-image" data-id="${esc(place.id)}" alt="${esc(place.name)}">
       <div class="place-info"><span class="badge">${esc(place.tag)}</span><h3>${esc(place.name)}</h3>
-      <p>${esc(place.short)}</p><p class="place-meta">⌖ ${esc(place.governorate)} · ${place.category === "history" ? "History" : "Culture"}</p>
+      <p>${esc(place.short)}</p><p class="place-meta">⌖ ${esc(place.governorate)} · ${{history:"History",nature:"Nature"}[place.category] || "Culture"}</p>
       <button class="details-btn" type="button" data-details="${esc(place.id)}">Explore details</button></div></article>`;
   }
   function renderPlaces() {
@@ -71,7 +103,7 @@
     const [info, photos] = await Promise.all([
       fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exchars=1500&gsrsearch=${encodeURIComponent(q)}`)
         .then(r => r.json()).then(j => Object.values(j.query?.pages || {})[0]).catch(() => null),
-      p.wiki ? gal(p) : []
+      gal(p)
     ]);
     if (!$("#moreInfo")) return;
     box.innerHTML = (info?.extract ? `<h3>${ar ? "نبذة تفصيلية" : "About this place"}</h3><p>${esc(info.extract)}</p><p class="price-note"><a href="https://${lang}.wikipedia.org/?curid=${info.pageid}" target="_blank" rel="noopener">${ar ? "المصدر: ويكيبيديا" : "Source: Wikipedia"}</a></p>` : "")
@@ -82,7 +114,7 @@
     const p = destinations.find(x => x.id === id); if (!p) return;
     $("#detailsContent").innerHTML = `<span class="eyebrow">${esc(p.governorate)} · ${esc(p.tag)}</span>
       <h2>${esc(p.name)}</h2><img class="details-main-image" data-id="${esc(p.id)}" alt="${esc(p.name)}">${!p.photo && p.wiki ? `<p class="price-note"><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(p.wiki)}" target="_blank" rel="noopener">Photo source and credit: Wikipedia</a></p>` : ""}
-      <p>${esc(p.description)}</p><h3>Highlights</h3><ul>${p.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <p>${esc(p.description)}</p>${p.highlights?.length ? `<h3>Highlights</h3><ul>${p.highlights.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <div id="moreInfo"></div><p class="price-note">Visitor information, access, fees and opening hours can change. Confirm details with official sources before travelling.</p>
       <a class="ghost-btn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}" target="_blank" rel="noopener">View directions</a>`;
     loadPhotos(); enrich(p); modal.style.display = "block"; modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
@@ -143,7 +175,7 @@
   });
   // Hero counters are based only on the bundled destination dataset.
   const stats=$("#heroStats");
-  if(stats) stats.innerHTML=`<span><strong>${destinations.length}</strong> curated places</span><span><strong>5</strong> governorates</span><span><strong>2</strong> experiences</span>`;
+  if(stats) stats.innerHTML=`<span><strong>${destinations.length}</strong> curated places</span><span><strong>${new Set(destinations.map(p=>p.governorate)).size}</strong> governorates</span><span><strong>${new Set(destinations.map(p=>p.category)).size}</strong> experiences</span>`;
   renderPlaces();
   initMap();
   // Small progressive reveal, respecting reduced-motion preferences.

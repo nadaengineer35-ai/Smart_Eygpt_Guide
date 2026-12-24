@@ -569,3 +569,7 @@ html[dir="rtl"] .hero h1{letter-spacing:0}
 
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
 .gallery img{width:100%;height:120px;object-fit:cover;border-radius:10px}
+
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.phrase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;text-align:center}
+.phrase span{color:var(--muted);font-size:.9rem}.phrase strong{font-size:1.4rem;color:var(--ink)}.phrase em{color:#0b6e75;font-style:normal;font-weight:600}
