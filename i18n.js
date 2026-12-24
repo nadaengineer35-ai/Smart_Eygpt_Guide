@@ -1,5 +1,5 @@
 (() => {
-  let lang = "ar"; try { lang = localStorage.getItem("lang") || "ar"; } catch {}
+  let lang = "en"; try { lang = localStorage.getItem("lang") || "en"; } catch {}
   const btn = document.createElement("button");
   btn.type = "button"; btn.className = "lang-btn"; btn.textContent = lang === "ar" ? "English" : "العربية";
   btn.onclick = () => { try { localStorage.setItem("lang", lang === "ar" ? "en" : "ar"); } catch {} location.reload(); };
