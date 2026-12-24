@@ -547,3 +547,27 @@ html[dir="rtl"] .trip-day { border-right:3px solid var(--gold); }
 .phrase-group ul{list-style:none;margin:0;padding:0}
 .phrase-group li{padding:12px 2px;border-bottom:1px solid rgba(212,175,55,.2);line-height:1.7}
 .phrase-group b{color:#fff}
+
+/* places band, notched cards and Egyptian ornaments */
+:root{--notch:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px)}
+.section-box{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cg fill='none' stroke='%23d7b56d' stroke-opacity='.1' stroke-width='2'%3E%3Cpath d='M20 40Q40 24 60 40Q40 54 20 40Z'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3Cellipse cx='125' cy='112' rx='7' ry='9'/%3E%3Cpath d='M125 121V150M115 128H135'/%3E%3Cpath d='M118 30Q128 12 138 30Q128 44 118 30Z'/%3E%3Cpath d='M30 120L42 100L54 120Z'/%3E%3C/g%3E%3C/svg%3E")}
+.section-heading h2::after{content:none}
+.eg{width:28px;height:28px;color:var(--gold)}.eg.big{width:52px;height:36px}.eg.huge{width:96px;height:66px}
+.eg-divider{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0 18px}
+.hero-emblem{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:10px}
+.hero-emblem .eg{filter:drop-shadow(0 0 10px rgba(215,181,109,.45))}
+.places-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.places-controls{display:grid;grid-template-columns:1fr;gap:12px;position:sticky;top:90px;padding:20px;margin:0;background:var(--panel-2);border:2px solid var(--gold-dim);border-radius:0;clip-path:var(--notch)}
+.places-container{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.place-card{padding:2px;background:linear-gradient(135deg,var(--gold-bright),var(--gold-dim));border:0;border-radius:0;box-shadow:none;clip-path:var(--notch);overflow:visible}
+.place-card:hover{transform:none;filter:brightness(1.15)}
+.card-inner{display:flex;flex-direction:column;height:100%;background:var(--panel);clip-path:var(--notch)}
+.place-image,.image-unavailable{width:100%;height:200px;object-fit:cover;display:block}
+.place-info{flex:1;display:flex;flex-direction:column}
+.place-info .details-btn{margin-top:auto}
+.emergency-grid,.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.emergency-card,.service-card{display:flex;flex-direction:column;gap:4px;padding:16px;text-align:center;text-decoration:none;color:var(--gold-bright);background:var(--panel-2);border:2px solid var(--gold-dim);clip-path:var(--notch)}
+.emergency-card strong{font-size:2.2rem;color:#fff;letter-spacing:2px}.service-card span{opacity:.8}
+.sub-title{color:var(--gold);margin:24px 0 8px}
+.airport-list{list-style:none;margin:0;padding:0}.airport-list li{padding:10px 2px;border-bottom:1px solid rgba(215,181,109,.2)}.airport-list a{color:var(--gold-bright)}
+@media(max-width:900px){.places-layout{grid-template-columns:1fr}.places-controls{position:static}.places-container{grid-template-columns:1fr}}

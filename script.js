@@ -3,6 +3,7 @@
 */
 (() => {
   "use strict";
+  window.addEventListener("error", e => { const d = document.createElement("div"); d.style.cssText = "position:fixed;bottom:0;left:0;right:0;background:#b3261e;color:#fff;padding:8px;z-index:9999;font:12px sans-serif"; d.textContent = "Error: " + e.message + " (" + String(e.filename || "").split("/").pop() + ":" + e.lineno + ")"; document.body.append(d); });
 
   const destinations = [
     {id:"giza-pyramids",name:"Giza Pyramids & Sphinx",governorate:"Giza",category:"history",lat:29.9792,lng:31.1342,tag:"Ancient wonder",photo:"",wiki:"Giza pyramid complex",short:"Explore the iconic pyramids and the Great Sphinx on the Giza Plateau.",description:"The Giza Plateau is home to the Great Pyramid, the Pyramid of Khafre, the Pyramid of Menkaure and the Great Sphinx. It is one of Egypt’s best-known archaeological landscapes.",highlights:["Great Pyramid of Khufu","Pyramid of Khafre","Great Sphinx"],bestFor:["history","photography"]},
@@ -82,16 +83,16 @@
   }
 
   function card(place) {
-    return `<article class="place-card">
+    return `<article class="place-card"><div class="card-inner">
       <img class="place-image" data-id="${esc(place.id)}" alt="${esc(place.name)}">
       <div class="place-info"><span class="badge">${esc(place.tag)}</span><h3>${esc(place.name)}</h3>
       <p>${esc(place.short)}</p><p class="place-meta">⌖ ${esc(place.governorate)} · ${{history:"History",nature:"Nature"}[place.category] || "Culture"}</p>
-      <button class="details-btn" type="button" data-details="${esc(place.id)}">Explore details</button></div></article>`;
+      <button class="details-btn" type="button" data-details="${esc(place.id)}">Explore details</button></div></div></article>`;
   }
   function renderPlaces() {
     const q = ($("#searchInput")?.value || "").trim().toLocaleLowerCase();
-    const gov = $("#governorateFilter")?.value || "all";
-    const list = destinations.filter(p => (gov === "all" || p.governorate === gov) &&
+    const gov = $("#governorateFilter")?.value || "all", cat = $("#categoryFilter")?.value || "all";
+    const list = destinations.filter(p => (gov === "all" || p.governorate === gov) && (cat === "all" || p.category === cat) &&
       [p.name,p.governorate,p.short,p.description,p.tag,window.AR?.[p.name],window.AR?.[p.governorate]].join(" ").toLocaleLowerCase().includes(q));
     container.innerHTML = list.length ? list.map(card).join("") : `<p class="empty-state">No destinations match your search. Try another name or governorate.</p>`;
     loadPhotos();
@@ -101,13 +102,13 @@
     const ar = document.documentElement.lang === "ar", lang = ar ? "ar" : "en";
     const q = ar ? (window.AR?.[p.name] || p.name) : (p.search || p.wiki || p.name);
     const [info, photos] = await Promise.all([
-      fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exchars=1500&gsrsearch=${encodeURIComponent(q)}`)
+      fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exchars=2500&gsrsearch=${encodeURIComponent(q)}`)
         .then(r => r.json()).then(j => Object.values(j.query?.pages || {})[0]).catch(() => null),
       gal(p)
     ]);
     if (!$("#moreInfo")) return;
     box.innerHTML = (info?.extract ? `<h3>${ar ? "نبذة تفصيلية" : "Discover the Story"}</h3><p>${esc(info.extract)}</p><p class="price-note"><a href="https://${lang}.wikipedia.org/?curid=${info.pageid}" target="_blank" rel="noopener">${ar ? "المصدر: ويكيبيديا" : "Source: Wikipedia"}</a></p>` : "")
-      + (photos.length ? `<h3>${ar ? "معرض الصور" : "Photo Gallery"}</h3><div class="gallery">${photos.slice(0, 8).map(g => `<img loading="lazy" src="${esc(g.src)}" alt="${esc(p.name)}" onerror="this.remove()">`).join("")}</div><p class="price-note">${ar ? "الصور من ويكيميديا كومنز، ولكل صورة صاحبها." : "Photos from Wikimedia Commons; each has its own author and licence."}</p>` : "");
+      + (photos.length ? `<h3>${ar ? "معرض الصور" : "Photo Gallery"}</h3><div class="gallery">${photos.slice(0, 12).map(g => `<img loading="lazy" src="${esc(g.src)}" alt="${esc(p.name)}" onerror="this.remove()">`).join("")}</div><p class="price-note">${ar ? "الصور من ويكيميديا كومنز، ولكل صورة صاحبها." : "Photos from Wikimedia Commons; each has its own author and licence."}</p>` : "");
   }
 
   function openDetails(id) {
@@ -124,6 +125,7 @@
   container?.addEventListener("click", e => { const b=e.target.closest("[data-details]"); if(b) openDetails(b.dataset.details); });
   $("#searchInput")?.addEventListener("input",renderPlaces);
   $("#governorateFilter")?.addEventListener("change",renderPlaces);
+  $("#categoryFilter")?.addEventListener("change",renderPlaces);
   $(".close-modal")?.addEventListener("click",closeDetails);
   modal?.addEventListener("click",e=>{if(e.target===modal)closeDetails();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetails();});
@@ -177,11 +179,11 @@
   const stats=$("#heroStats");
   if(stats) stats.innerHTML=`<span><strong>${destinations.length}</strong> curated places</span><span><strong>${new Set(destinations.map(p=>p.governorate)).size}</strong> governorates</span><span><strong>${new Set(destinations.map(p=>p.category)).size}</strong> experiences</span>`;
   renderPlaces();
-  initMap();
+  try { initMap(); } catch (e) { console.error(e); }
   // Small progressive reveal, respecting reduced-motion preferences.
   if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const targets=$$(".section-box"); targets.forEach(x=>x.classList.add("reveal"));
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}}),{threshold:.08});
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}}),{threshold:0});
     targets.forEach(x=>observer.observe(x));
   }
 })();

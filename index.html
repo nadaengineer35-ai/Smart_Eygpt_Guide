@@ -24,8 +24,7 @@
 <div class="hero-stats" id="heroStats"></div>
 </div></section>
 <section class="places section-box" id="places"><div class="section-heading"><h2>Explore Historical Places</h2><p>Discover Egypt's most remarkable destinations.</p></div>
-<div class="places-controls"><input type="search" id="searchInput" placeholder="Search for a destination..."><select id="governorateFilter"><option value="all">All Governorates</option><option value="Giza">Giza</option><option value="Luxor">Luxor</option><option value="Aswan">Aswan</option><option value="Alexandria">Alexandria</option><option value="Matrouh">Matrouh</option><option value="Cairo">Cairo</option><option value="South Sinai">South Sinai</option><option value="Red Sea">Red Sea</option><option value="Faiyum">Faiyum</option><option value="New Valley">New Valley</option></select></div>
-<div class="places-container" id="placesContainer"></div></section>
+<div class="places-layout"><aside class="places-controls"><input type="search" id="searchInput" placeholder="Search for a destination..."><select id="governorateFilter"><option value="all">All Governorates</option><option value="Giza">Giza</option><option value="Luxor">Luxor</option><option value="Aswan">Aswan</option><option value="Alexandria">Alexandria</option><option value="Matrouh">Matrouh</option><option value="Cairo">Cairo</option><option value="South Sinai">South Sinai</option><option value="Red Sea">Red Sea</option><option value="Faiyum">Faiyum</option><option value="New Valley">New Valley</option></select><select id="categoryFilter"><option value="all">All Categories</option><option value="history">History</option><option value="culture">Culture</option><option value="nature">Nature</option></select></aside><div class="places-container" id="placesContainer"></div></div></section>
 <section class="map-section section-box" id="interactive-map"><div class="section-heading"><h2>Explore Egypt on the Map</h2><p>Find selected destinations across Egypt’s top governorates.</p></div>
 <div class="map-search"><input type="search" placeholder="Search for a place or governorate..."><button type="button" class="gold-button">Search</button></div>
 <p class="map-search-message" aria-live="polite"></p><div id="egyptMap" role="application" aria-label="Interactive map of Egypt"></div>
@@ -51,7 +50,9 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="calculator.js"></script>
+<script src="services.js"></script>
 <script src="phrases.js"></script>
+<script src="decor.js"></script>
 <script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
