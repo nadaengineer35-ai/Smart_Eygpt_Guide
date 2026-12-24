@@ -46,6 +46,7 @@
     {id:"wadi-hitan",name:"Wadi Al-Hitan",governorate:"Faiyum",category:"nature",lat:29.2736,lng:30.0356,tag:"Whale Valley",photo:"",wiki:"Wadi El Hitan",short:"See ancient whale fossils in a UNESCO World Heritage desert site.",description:"See ancient whale fossils in a UNESCO World Heritage desert site.",highlights:[]},
     {id:"white-desert",name:"White Desert",governorate:"New Valley",category:"nature",lat:27.3000,lng:28.1667,tag:"Desert landscape",photo:"",wiki:"White Desert National Park",short:"Camp among chalk rock formations in the Western Desert.",description:"Camp among chalk rock formations in the Western Desert.",highlights:[]}
   ];
+  window.EgyptGuide = { destinations };
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -121,6 +122,7 @@
     loadPhotos(); enrich(p); modal.style.display = "block"; modal.setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
     $(".close-modal",modal)?.focus();
   }
+  window.EgyptGuide.openDetails = openDetails;
   function closeDetails() { modal.style.display="none"; modal.setAttribute("aria-hidden","true"); document.body.style.overflow=""; }
   container?.addEventListener("click", e => { const b=e.target.closest("[data-details]"); if(b) openDetails(b.dataset.details); });
   $("#searchInput")?.addEventListener("input",renderPlaces);
@@ -181,7 +183,7 @@
   renderPlaces();
   try { initMap(); } catch (e) { console.error(e); }
   // Small progressive reveal, respecting reduced-motion preferences.
-  if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(false && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
     const targets=$$(".section-box"); targets.forEach(x=>x.classList.add("reveal"));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}}),{threshold:0});
     targets.forEach(x=>observer.observe(x));
