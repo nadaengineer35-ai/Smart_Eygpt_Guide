@@ -106,8 +106,8 @@
       gal(p)
     ]);
     if (!$("#moreInfo")) return;
-    box.innerHTML = (info?.extract ? `<h3>${ar ? "نبذة تفصيلية" : "About this place"}</h3><p>${esc(info.extract)}</p><p class="price-note"><a href="https://${lang}.wikipedia.org/?curid=${info.pageid}" target="_blank" rel="noopener">${ar ? "المصدر: ويكيبيديا" : "Source: Wikipedia"}</a></p>` : "")
-      + (photos.length ? `<h3>${ar ? "معرض الصور" : "Photo gallery"}</h3><div class="gallery">${photos.slice(0, 8).map(g => `<img loading="lazy" src="${esc(g.src)}" alt="${esc(p.name)}" onerror="this.remove()">`).join("")}</div><p class="price-note">${ar ? "الصور من ويكيميديا كومنز، ولكل صورة صاحبها." : "Photos from Wikimedia Commons; each has its own author and licence."}</p>` : "");
+    box.innerHTML = (info?.extract ? `<h3>${ar ? "نبذة تفصيلية" : "Discover the Story"}</h3><p>${esc(info.extract)}</p><p class="price-note"><a href="https://${lang}.wikipedia.org/?curid=${info.pageid}" target="_blank" rel="noopener">${ar ? "المصدر: ويكيبيديا" : "Source: Wikipedia"}</a></p>` : "")
+      + (photos.length ? `<h3>${ar ? "معرض الصور" : "Photo Gallery"}</h3><div class="gallery">${photos.slice(0, 8).map(g => `<img loading="lazy" src="${esc(g.src)}" alt="${esc(p.name)}" onerror="this.remove()">`).join("")}</div><p class="price-note">${ar ? "الصور من ويكيميديا كومنز، ولكل صورة صاحبها." : "Photos from Wikimedia Commons; each has its own author and licence."}</p>` : "");
   }
 
   function openDetails(id) {
